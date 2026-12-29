@@ -1,0 +1,2886 @@
+{
+  "schema_version": 1,
+  "run": {
+    "timestamp_utc": "2026-12-28T18:53:42+00:00",
+    "stamp": "20261228T185342Z",
+    "split": "frozen",
+    "provider_mode_requested": "mock",
+    "provider_mode_effective": "mock",
+    "provider_label": "Mock (extractive, offline - not a generative model)",
+    "is_mock": true,
+    "tag": null
+  },
+  "configuration": {
+    "similarity_threshold": 0.39,
+    "top_k": 5,
+    "max_context_chars": 6000,
+    "chunk_size": 800,
+    "chunk_overlap": 120,
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "allow_cloud_context": false,
+    "gemini_model": "gemini-2.5-flash",
+    "max_retries": 2,
+    "request_timeout_seconds": 30.0
+  },
+  "environment": {
+    "hardware": {
+      "platform": "Windows-10-10.0.26300-SP0",
+      "machine": "AMD64",
+      "processor": "AMD64 Family 25 Model 116 Stepping 1, AuthenticAMD",
+      "cpu_count": 16,
+      "python_version": "3.11.15",
+      "ram_gb": 15.3
+    },
+    "packages": {
+      "pypdf": "7.4.2",
+      "sentence-transformers": "6.3.0",
+      "faiss-cpu": "1.16.1",
+      "streamlit": "1.69.0",
+      "pydantic": "2.14.4",
+      "langchain": "1.7.1",
+      "langchain-google-genai": "4.6.1",
+      "langchain-text-splitters": "1.2.0",
+      "numpy": "2.4.6",
+      "torch": "2.16.0",
+      "python-dotenv": "1.2.5",
+      "pytest": "9.2.0"
+    }
+  },
+  "corpus": [
+    {
+      "filename": "aurora_battery_handbook.pdf",
+      "document_id": "doc_0506974099453dce",
+      "page_count": 4,
+      "chunks": 4,
+      "content_hash": "0506974099453dce7ed059cf9d5da5d128c3cb70341c5f340a9860bf66431b3e"
+    },
+    {
+      "filename": "cascade_water_utility_report.pdf",
+      "document_id": "doc_e8e109aea097634f",
+      "page_count": 4,
+      "chunks": 4,
+      "content_hash": "e8e109aea097634f9e8c215cd930e0f6a0159c092961120dfd41ffcd321da2cd"
+    },
+    {
+      "filename": "helios_transit_guide.pdf",
+      "document_id": "doc_9a0523261da78ab8",
+      "page_count": 3,
+      "chunks": 3,
+      "content_hash": "9a0523261da78ab82af5ea0224d6ae2641952658b6486849baef25b39f8260f4"
+    },
+    {
+      "filename": "meridian_library_policy.pdf",
+      "document_id": "doc_37e86cfbde535de3",
+      "page_count": 3,
+      "chunks": 3,
+      "content_hash": "37e86cfbde535de3fb232eb530c84e9bfe010560216649b2e6ef6f76d3c10fe6"
+    },
+    {
+      "filename": "veridian_cloud_energy_sla.pdf",
+      "document_id": "doc_f6161eeb0f556205",
+      "page_count": 5,
+      "chunks": 5,
+      "content_hash": "f6161eeb0f556205eb964dc063cb867d64df978aac2cb3080560ad226105217d"
+    }
+  ],
+  "questions_sha256": "e8cf736a58de504940f844786735b93111a4f0071c6bf65b4fd6dc948db4df6b",
+  "live_gate": {
+    "requested_provider": "mock",
+    "availability": {
+      "provider": "gemini",
+      "configured": false,
+      "key_configured": false,
+      "cloud_context_allowed": false,
+      "model": "gemini-2.5-flash",
+      "blocked_reasons": [
+        "GEMINI_API_KEY is not configured in the environment.",
+        "ALLOW_CLOUD_CONTEXT is false; remote provider calls are disabled."
+      ]
+    },
+    "live_call_made": false,
+    "status": "not_requested_mock_mode"
+  },
+  "metrics": {
+    "n_questions": 30,
+    "n_answerable": 20,
+    "n_unsupported": 10,
+    "n_answered": 18,
+    "n_errors": 0,
+    "retrieval_recall_at_5": 0.925,
+    "all_evidence_hit_rate": 0.9,
+    "citation_validity": 1.0,
+    "emitted_citations": 26,
+    "valid_citations": 26,
+    "answered_responses_with_citations_rate": 1.0,
+    "answered_without_citations": 0,
+    "answerable_coverage": 0.9,
+    "answer_correctness_rate": 0.9444444444444444,
+    "claim_support_rate": 1.0,
+    "claim_support_method": "extractive exact-quote verification against cited chunk text (mock only; not a semantic entailment judgment and not a substitute for live LLM review)",
+    "claims_checked": 35,
+    "claims_supported": 35,
+    "fully_supported_answered_rate": 1.0,
+    "verified_answerable_coverage": 0.85,
+    "answer_correctness_method": "pre-registered must_include string check on extractive mock answer (automated proxy for correctness)",
+    "unsupported_refusal_rate": 1.0,
+    "unsupported_refused": 10,
+    "unsupported_false_answers": 0,
+    "retrieval_latency_median_ms": 10.68,
+    "retrieval_latency_p95_ms": 13.12,
+    "ask_latency_median_ms": 11.41,
+    "ask_latency_p95_ms": 14.43
+  },
+  "gates": {
+    "retrieval_recall_at_5": {
+      "value": 0.925,
+      "target": 0.85,
+      "pass": true,
+      "status": "pass"
+    },
+    "citation_validity": {
+      "value": 1.0,
+      "target": 1.0,
+      "pass": true,
+      "status": "pass"
+    },
+    "answered_responses_with_citations_rate": {
+      "value": 1.0,
+      "target": 1.0,
+      "pass": true,
+      "status": "pass"
+    },
+    "answerable_coverage": {
+      "value": 0.9,
+      "target": 0.9,
+      "pass": true,
+      "status": "pass"
+    },
+    "answer_correctness_rate": {
+      "value": 0.9444444444444444,
+      "target": 0.9,
+      "pass": true,
+      "status": "pass"
+    },
+    "claim_support_rate": {
+      "value": 1.0,
+      "target": 0.9,
+      "pass": true,
+      "status": "pass"
+    },
+    "unsupported_refusal_rate": {
+      "value": 1.0,
+      "target": 0.9,
+      "pass": true,
+      "status": "pass"
+    },
+    "retrieval_latency_median_ms": {
+      "value": 10.68,
+      "target": 2000.0,
+      "pass": true,
+      "status": "pass"
+    }
+  },
+  "overall_pass_measured_gates": true,
+  "manual_review_required_gates": [],
+  "notes": [
+    "Mock mode is a deterministic extractive provider, not a generative model.",
+    "Mock metrics cannot substitute for real Gemini answer quality evaluation.",
+    "Unsupported refusal is measured on the 10 frozen unsupported questions.",
+    "Claim support in mock mode is a verbatim quote check, not semantic entailment."
+  ],
+  "results": [
+    {
+      "id": "F01",
+      "category": "single_document",
+      "label_status": "answerable",
+      "question": "What is the usable capacity of the Aurora Home Battery?",
+      "expected_answer": "13.5 kWh.",
+      "required_evidence": [
+        {
+          "filename": "aurora_battery_handbook.pdf",
+          "page": 1
+        }
+      ],
+      "retrieved_top_k": [
+        {
+          "filename": "aurora_battery_handbook.pdf",
+          "page": 1,
+          "chunk_id": "doc_0506974099453dce:p1:c0",
+          "score": 0.7021
+        },
+        {
+          "filename": "aurora_battery_handbook.pdf",
+          "page": 4,
+          "chunk_id": "doc_0506974099453dce:p4:c0",
+          "score": 0.5951
+        },
+        {
+          "filename": "aurora_battery_handbook.pdf",
+          "page": 3,
+          "chunk_id": "doc_0506974099453dce:p3:c0",
+          "score": 0.5679
+        },
+        {
+          "filename": "aurora_battery_handbook.pdf",
+          "page": 2,
+          "chunk_id": "doc_0506974099453dce:p2:c0",
+          "score": 0.5357
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 5,
+          "chunk_id": "doc_f6161eeb0f556205:p5:c0",
+          "score": 0.1547
+        }
+      ],
+      "top_score": 0.7021,
+      "gate_passed": true,
+      "retrieval_latency_ms": 11.98,
+      "ask_latency_ms": 11.39,
+      "answer_status": "answered",
+      "error_code": null,
+      "answer": "Mock extractive answer (deterministic; not a generative model): The usable capacity of the Aurora Home Battery is 13.5 kWh, and its continuous power output is 5 kW with a peak power output of 7.5 kW for ten seconds. [S1]",
+      "citations": [
+        {
+          "chunk_id": "doc_0506974099453dce:p1:c0",
+          "document_id": "doc_0506974099453dce",
+          "filename": "aurora_battery_handbook.pdf",
+          "page_number": 1,
+          "excerpt": "Aurora Home Battery H1 - Product Overview and Specifications The Aurora Home Battery H1 is a residential energy storage system for indoor or garage installation. It uses lithium iron phosphate (LFP) battery chemistry for thermal stability and long cycle life. The usable capacity of the Aurora Home\u2026"
+        }
+      ],
+      "provider_name": "mock",
+      "missing_required_pages": [],
+      "recall_at_5": 1.0,
+      "all_evidence_hit": true,
+      "answered": true,
+      "citation_check": {
+        "markers": [
+          "S1"
+        ],
+        "emitted": 1,
+        "valid": 1,
+        "has_citations": true,
+        "alignment_errors": [],
+        "all_valid": true
+      },
+      "claim_check": {
+        "claims": [
+          {
+            "claim": "The usable capacity of the Aurora Home Battery is 13.5 kWh, and its continuous power output is 5 kW with a peak power output of 7.5 kW for ten seconds.",
+            "markers": [
+              "S1"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_0506974099453dce:p1:c0"
+          }
+        ],
+        "claims_total": 1,
+        "claims_supported": 1,
+        "all_supported": true
+      },
+      "missing_expected_terms": [],
+      "correct_auto": true,
+      "cited_gold_pages": [
+        [
+          "aurora_battery_handbook.pdf",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "F02",
+      "category": "single_document",
+      "label_status": "answerable",
+      "question": "Which battery chemistry does the Aurora Home Battery use?",
+      "expected_answer": "Lithium iron phosphate (LFP).",
+      "required_evidence": [
+        {
+          "filename": "aurora_battery_handbook.pdf",
+          "page": 1
+        }
+      ],
+      "retrieved_top_k": [
+        {
+          "filename": "aurora_battery_handbook.pdf",
+          "page": 1,
+          "chunk_id": "doc_0506974099453dce:p1:c0",
+          "score": 0.7366
+        },
+        {
+          "filename": "aurora_battery_handbook.pdf",
+          "page": 4,
+          "chunk_id": "doc_0506974099453dce:p4:c0",
+          "score": 0.6361
+        },
+        {
+          "filename": "aurora_battery_handbook.pdf",
+          "page": 3,
+          "chunk_id": "doc_0506974099453dce:p3:c0",
+          "score": 0.5331
+        },
+        {
+          "filename": "aurora_battery_handbook.pdf",
+          "page": 2,
+          "chunk_id": "doc_0506974099453dce:p2:c0",
+          "score": 0.4508
+        },
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 2,
+          "chunk_id": "doc_e8e109aea097634f:p2:c0",
+          "score": 0.147
+        }
+      ],
+      "top_score": 0.7366,
+      "gate_passed": true,
+      "retrieval_latency_ms": 10.66,
+      "ask_latency_ms": 11.38,
+      "answer_status": "answered",
+      "error_code": null,
+      "answer": "Mock extractive answer (deterministic; not a generative model): The Aurora Home Battery H1 is a residential energy storage system for indoor or garage installation. [S1] It uses lithium iron phosphate (LFP) battery chemistry for thermal stability and long cycle life. [S1]",
+      "citations": [
+        {
+          "chunk_id": "doc_0506974099453dce:p1:c0",
+          "document_id": "doc_0506974099453dce",
+          "filename": "aurora_battery_handbook.pdf",
+          "page_number": 1,
+          "excerpt": "Aurora Home Battery H1 - Product Overview and Specifications The Aurora Home Battery H1 is a residential energy storage system for indoor or garage installation. It uses lithium iron phosphate (LFP) battery chemistry for thermal stability and long cycle life. The usable capacity of the Aurora Home\u2026"
+        }
+      ],
+      "provider_name": "mock",
+      "missing_required_pages": [],
+      "recall_at_5": 1.0,
+      "all_evidence_hit": true,
+      "answered": true,
+      "citation_check": {
+        "markers": [
+          "S1"
+        ],
+        "emitted": 1,
+        "valid": 1,
+        "has_citations": true,
+        "alignment_errors": [],
+        "all_valid": true
+      },
+      "claim_check": {
+        "claims": [
+          {
+            "claim": "The Aurora Home Battery H1 is a residential energy storage system for indoor or garage installation.",
+            "markers": [
+              "S1"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_0506974099453dce:p1:c0"
+          },
+          {
+            "claim": "It uses lithium iron phosphate (LFP) battery chemistry for thermal stability and long cycle life.",
+            "markers": [
+              "S1"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_0506974099453dce:p1:c0"
+          }
+        ],
+        "claims_total": 2,
+        "claims_supported": 2,
+        "all_supported": true
+      },
+      "missing_expected_terms": [],
+      "correct_auto": true,
+      "cited_gold_pages": [
+        [
+          "aurora_battery_handbook.pdf",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "F03",
+      "category": "single_document",
+      "label_status": "answerable",
+      "question": "What is the warranty period for the Aurora Home Battery?",
+      "expected_answer": "10 years from the date of installation (or from the manufacturing date if installation records are missing).",
+      "required_evidence": [
+        {
+          "filename": "aurora_battery_handbook.pdf",
+          "page": 3
+        }
+      ],
+      "retrieved_top_k": [
+        {
+          "filename": "aurora_battery_handbook.pdf",
+          "page": 3,
+          "chunk_id": "doc_0506974099453dce:p3:c0",
+          "score": 0.7912
+        },
+        {
+          "filename": "aurora_battery_handbook.pdf",
+          "page": 4,
+          "chunk_id": "doc_0506974099453dce:p4:c0",
+          "score": 0.6352
+        },
+        {
+          "filename": "aurora_battery_handbook.pdf",
+          "page": 1,
+          "chunk_id": "doc_0506974099453dce:p1:c0",
+          "score": 0.5437
+        },
+        {
+          "filename": "aurora_battery_handbook.pdf",
+          "page": 2,
+          "chunk_id": "doc_0506974099453dce:p2:c0",
+          "score": 0.4408
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 3,
+          "chunk_id": "doc_f6161eeb0f556205:p3:c0",
+          "score": 0.2601
+        }
+      ],
+      "top_score": 0.7912,
+      "gate_passed": true,
+      "retrieval_latency_ms": 10.5,
+      "ask_latency_ms": 9.51,
+      "answer_status": "answered",
+      "error_code": null,
+      "answer": "Mock extractive answer (deterministic; not a generative model): The warranty period for the Aurora Home Battery H1 is 10 years from the date of installation, or 10 years from the manufacturing date if installation records are missing. [S1]",
+      "citations": [
+        {
+          "chunk_id": "doc_0506974099453dce:p3:c0",
+          "document_id": "doc_0506974099453dce",
+          "filename": "aurora_battery_handbook.pdf",
+          "page_number": 3,
+          "excerpt": "Aurora Home Battery H1 - Warranty and Registration The warranty period for the Aurora Home Battery H1 is 10 years from the date of installation, or 10 years from the manufacturing date if installation records are missing. The warranty covers manufacturing defects, capacity below 70 percent of rated\u2026"
+        }
+      ],
+      "provider_name": "mock",
+      "missing_required_pages": [],
+      "recall_at_5": 1.0,
+      "all_evidence_hit": true,
+      "answered": true,
+      "citation_check": {
+        "markers": [
+          "S1"
+        ],
+        "emitted": 1,
+        "valid": 1,
+        "has_citations": true,
+        "alignment_errors": [],
+        "all_valid": true
+      },
+      "claim_check": {
+        "claims": [
+          {
+            "claim": "The warranty period for the Aurora Home Battery H1 is 10 years from the date of installation, or 10 years from the manufacturing date if installation records are missing.",
+            "markers": [
+              "S1"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_0506974099453dce:p3:c0"
+          }
+        ],
+        "claims_total": 1,
+        "claims_supported": 1,
+        "all_supported": true
+      },
+      "missing_expected_terms": [],
+      "correct_auto": true,
+      "cited_gold_pages": [
+        [
+          "aurora_battery_handbook.pdf",
+          3
+        ]
+      ]
+    },
+    {
+      "id": "F04",
+      "category": "single_document",
+      "label_status": "answerable",
+      "question": "How many contaminants did the Cascade Valley Water District test for in 2025?",
+      "expected_answer": "254 regulated and unregulated contaminants.",
+      "required_evidence": [
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 3
+        }
+      ],
+      "retrieved_top_k": [
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 3,
+          "chunk_id": "doc_e8e109aea097634f:p3:c0",
+          "score": 0.7866
+        },
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 1,
+          "chunk_id": "doc_e8e109aea097634f:p1:c0",
+          "score": 0.7024
+        },
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 2,
+          "chunk_id": "doc_e8e109aea097634f:p2:c0",
+          "score": 0.6732
+        },
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 4,
+          "chunk_id": "doc_e8e109aea097634f:p4:c0",
+          "score": 0.5804
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 4,
+          "chunk_id": "doc_f6161eeb0f556205:p4:c0",
+          "score": 0.1871
+        }
+      ],
+      "top_score": 0.7866,
+      "gate_passed": true,
+      "retrieval_latency_ms": 10.38,
+      "ask_latency_ms": 12.17,
+      "answer_status": "answered",
+      "error_code": null,
+      "answer": "Mock extractive answer (deterministic; not a generative model): In 2025 the district tested for 254 regulated and unregulated contaminants. [S1] The Cascade Valley Water District provides drinking water to 42,000 residents across six communities. [S2]",
+      "citations": [
+        {
+          "chunk_id": "doc_e8e109aea097634f:p3:c0",
+          "document_id": "doc_e8e109aea097634f",
+          "filename": "cascade_water_utility_report.pdf",
+          "page_number": 3,
+          "excerpt": "Cascade Valley Water District - 2025 Water Quality Results In 2025 the district tested for 254 regulated and unregulated contaminants. All results met federal and state drinking water standards. The highest lead result at a customer tap was 4.2 parts per billion, below the federal action level of 1\u2026"
+        },
+        {
+          "chunk_id": "doc_e8e109aea097634f:p1:c0",
+          "document_id": "doc_e8e109aea097634f",
+          "filename": "cascade_water_utility_report.pdf",
+          "page_number": 1,
+          "excerpt": "Cascade Valley Water District - 2025 Annual Water Quality Report The Cascade Valley Water District provides drinking water to 42,000 residents across six communities. In 2025 the district delivered 3.1 billion gallons of water through 410 miles of distribution mains. The water supply comes from two\u2026"
+        }
+      ],
+      "provider_name": "mock",
+      "missing_required_pages": [],
+      "recall_at_5": 1.0,
+      "all_evidence_hit": true,
+      "answered": true,
+      "citation_check": {
+        "markers": [
+          "S1",
+          "S2"
+        ],
+        "emitted": 2,
+        "valid": 2,
+        "has_citations": true,
+        "alignment_errors": [],
+        "all_valid": true
+      },
+      "claim_check": {
+        "claims": [
+          {
+            "claim": "In 2025 the district tested for 254 regulated and unregulated contaminants.",
+            "markers": [
+              "S1"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_e8e109aea097634f:p3:c0"
+          },
+          {
+            "claim": "The Cascade Valley Water District provides drinking water to 42,000 residents across six communities.",
+            "markers": [
+              "S2"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_e8e109aea097634f:p1:c0"
+          }
+        ],
+        "claims_total": 2,
+        "claims_supported": 2,
+        "all_supported": true
+      },
+      "missing_expected_terms": [],
+      "correct_auto": true,
+      "cited_gold_pages": [
+        [
+          "cascade_water_utility_report.pdf",
+          3
+        ]
+      ]
+    },
+    {
+      "id": "F05",
+      "category": "single_document",
+      "label_status": "answerable",
+      "question": "What was the highest lead result at a customer tap in 2025?",
+      "expected_answer": "4.2 parts per billion, below the federal action level of 15 parts per billion.",
+      "required_evidence": [
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 3
+        }
+      ],
+      "retrieved_top_k": [
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 3,
+          "chunk_id": "doc_e8e109aea097634f:p3:c0",
+          "score": 0.4765
+        },
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 4,
+          "chunk_id": "doc_e8e109aea097634f:p4:c0",
+          "score": 0.2914
+        },
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 1,
+          "chunk_id": "doc_e8e109aea097634f:p1:c0",
+          "score": 0.2405
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 2,
+          "chunk_id": "doc_f6161eeb0f556205:p2:c0",
+          "score": 0.1959
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 4,
+          "chunk_id": "doc_f6161eeb0f556205:p4:c0",
+          "score": 0.1938
+        }
+      ],
+      "top_score": 0.4765,
+      "gate_passed": true,
+      "retrieval_latency_ms": 9.2,
+      "ask_latency_ms": 10.67,
+      "answer_status": "answered",
+      "error_code": null,
+      "answer": "Mock extractive answer (deterministic; not a generative model): In 2025 the district tested for 254 regulated and unregulated contaminants. [S1] The highest lead result at a customer tap was 4.2 parts per billion, below the federal action level of 15 parts per billion. [S1]",
+      "citations": [
+        {
+          "chunk_id": "doc_e8e109aea097634f:p3:c0",
+          "document_id": "doc_e8e109aea097634f",
+          "filename": "cascade_water_utility_report.pdf",
+          "page_number": 3,
+          "excerpt": "Cascade Valley Water District - 2025 Water Quality Results In 2025 the district tested for 254 regulated and unregulated contaminants. All results met federal and state drinking water standards. The highest lead result at a customer tap was 4.2 parts per billion, below the federal action level of 1\u2026"
+        }
+      ],
+      "provider_name": "mock",
+      "missing_required_pages": [],
+      "recall_at_5": 1.0,
+      "all_evidence_hit": true,
+      "answered": true,
+      "citation_check": {
+        "markers": [
+          "S1"
+        ],
+        "emitted": 1,
+        "valid": 1,
+        "has_citations": true,
+        "alignment_errors": [],
+        "all_valid": true
+      },
+      "claim_check": {
+        "claims": [
+          {
+            "claim": "In 2025 the district tested for 254 regulated and unregulated contaminants.",
+            "markers": [
+              "S1"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_e8e109aea097634f:p3:c0"
+          },
+          {
+            "claim": "The highest lead result at a customer tap was 4.2 parts per billion, below the federal action level of 15 parts per billion.",
+            "markers": [
+              "S1"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_e8e109aea097634f:p3:c0"
+          }
+        ],
+        "claims_total": 2,
+        "claims_supported": 2,
+        "all_supported": true
+      },
+      "missing_expected_terms": [],
+      "correct_auto": true,
+      "cited_gold_pages": [
+        [
+          "cascade_water_utility_report.pdf",
+          3
+        ]
+      ]
+    },
+    {
+      "id": "F06",
+      "category": "single_document",
+      "label_status": "answerable",
+      "question": "How many residents does the Cascade Valley Water District provide drinking water to?",
+      "expected_answer": "42,000 residents.",
+      "required_evidence": [
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 1
+        }
+      ],
+      "retrieved_top_k": [
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 1,
+          "chunk_id": "doc_e8e109aea097634f:p1:c0",
+          "score": 0.8293
+        },
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 4,
+          "chunk_id": "doc_e8e109aea097634f:p4:c0",
+          "score": 0.6938
+        },
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 2,
+          "chunk_id": "doc_e8e109aea097634f:p2:c0",
+          "score": 0.6857
+        },
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 3,
+          "chunk_id": "doc_e8e109aea097634f:p3:c0",
+          "score": 0.6641
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 4,
+          "chunk_id": "doc_f6161eeb0f556205:p4:c0",
+          "score": 0.1992
+        }
+      ],
+      "top_score": 0.8293,
+      "gate_passed": true,
+      "retrieval_latency_ms": 10.42,
+      "ask_latency_ms": 11.45,
+      "answer_status": "answered",
+      "error_code": null,
+      "answer": "Mock extractive answer (deterministic; not a generative model): The Cascade Valley Water District provides drinking water to 42,000 residents across six communities. [S1]",
+      "citations": [
+        {
+          "chunk_id": "doc_e8e109aea097634f:p1:c0",
+          "document_id": "doc_e8e109aea097634f",
+          "filename": "cascade_water_utility_report.pdf",
+          "page_number": 1,
+          "excerpt": "Cascade Valley Water District - 2025 Annual Water Quality Report The Cascade Valley Water District provides drinking water to 42,000 residents across six communities. In 2025 the district delivered 3.1 billion gallons of water through 410 miles of distribution mains. The water supply comes from two\u2026"
+        }
+      ],
+      "provider_name": "mock",
+      "missing_required_pages": [],
+      "recall_at_5": 1.0,
+      "all_evidence_hit": true,
+      "answered": true,
+      "citation_check": {
+        "markers": [
+          "S1"
+        ],
+        "emitted": 1,
+        "valid": 1,
+        "has_citations": true,
+        "alignment_errors": [],
+        "all_valid": true
+      },
+      "claim_check": {
+        "claims": [
+          {
+            "claim": "The Cascade Valley Water District provides drinking water to 42,000 residents across six communities.",
+            "markers": [
+              "S1"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_e8e109aea097634f:p1:c0"
+          }
+        ],
+        "claims_total": 1,
+        "claims_supported": 1,
+        "all_supported": true
+      },
+      "missing_expected_terms": [],
+      "correct_auto": true,
+      "cited_gold_pages": [
+        [
+          "cascade_water_utility_report.pdf",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "F07",
+      "category": "single_document",
+      "label_status": "answerable",
+      "question": "How many items may a member borrow at a time from Meridian Public Library?",
+      "expected_answer": "Up to 10 items.",
+      "required_evidence": [
+        {
+          "filename": "meridian_library_policy.pdf",
+          "page": 1
+        }
+      ],
+      "retrieved_top_k": [
+        {
+          "filename": "meridian_library_policy.pdf",
+          "page": 1,
+          "chunk_id": "doc_37e86cfbde535de3:p1:c0",
+          "score": 0.6677
+        },
+        {
+          "filename": "meridian_library_policy.pdf",
+          "page": 3,
+          "chunk_id": "doc_37e86cfbde535de3:p3:c0",
+          "score": 0.5804
+        },
+        {
+          "filename": "meridian_library_policy.pdf",
+          "page": 2,
+          "chunk_id": "doc_37e86cfbde535de3:p2:c0",
+          "score": 0.5758
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 4,
+          "chunk_id": "doc_f6161eeb0f556205:p4:c0",
+          "score": 0.254
+        },
+        {
+          "filename": "helios_transit_guide.pdf",
+          "page": 3,
+          "chunk_id": "doc_9a0523261da78ab8:p3:c0",
+          "score": 0.2481
+        }
+      ],
+      "top_score": 0.6677,
+      "gate_passed": true,
+      "retrieval_latency_ms": 10.55,
+      "ask_latency_ms": 10.66,
+      "answer_status": "answered",
+      "error_code": null,
+      "answer": "Mock extractive answer (deterministic; not a generative model): A member may borrow up to 10 items at a time. [S1] Meridian Public Library offers two study rooms that may be reserved for 2 hours per day per member. [S2]",
+      "citations": [
+        {
+          "chunk_id": "doc_37e86cfbde535de3:p1:c0",
+          "document_id": "doc_37e86cfbde535de3",
+          "filename": "meridian_library_policy.pdf",
+          "page_number": 1,
+          "excerpt": "Meridian Public Library - Membership and Borrowing Any resident of Meridian County may obtain a Meridian Public Library card free of charge with proof of address. A member may borrow up to 10 items at a time. The loan period for books and audiobooks is 21 days, and a member may renew each item up t\u2026"
+        },
+        {
+          "chunk_id": "doc_37e86cfbde535de3:p3:c0",
+          "document_id": "doc_37e86cfbde535de3",
+          "filename": "meridian_library_policy.pdf",
+          "page_number": 3,
+          "excerpt": "Meridian Public Library - Meeting Rooms and Technology Meridian Public Library offers two study rooms that may be reserved for 2 hours per day per member. The community room seats up to 150 people and is free for registered nonprofit organizations; for-profit groups pay 40 dollars per hour. The lib\u2026"
+        }
+      ],
+      "provider_name": "mock",
+      "missing_required_pages": [],
+      "recall_at_5": 1.0,
+      "all_evidence_hit": true,
+      "answered": true,
+      "citation_check": {
+        "markers": [
+          "S1",
+          "S2"
+        ],
+        "emitted": 2,
+        "valid": 2,
+        "has_citations": true,
+        "alignment_errors": [],
+        "all_valid": true
+      },
+      "claim_check": {
+        "claims": [
+          {
+            "claim": "A member may borrow up to 10 items at a time.",
+            "markers": [
+              "S1"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_37e86cfbde535de3:p1:c0"
+          },
+          {
+            "claim": "Meridian Public Library offers two study rooms that may be reserved for 2 hours per day per member.",
+            "markers": [
+              "S2"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_37e86cfbde535de3:p3:c0"
+          }
+        ],
+        "claims_total": 2,
+        "claims_supported": 2,
+        "all_supported": true
+      },
+      "missing_expected_terms": [],
+      "correct_auto": true,
+      "cited_gold_pages": [
+        [
+          "meridian_library_policy.pdf",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "F08",
+      "category": "single_document",
+      "label_status": "answerable",
+      "question": "What is the replacement charge for a lost item at Meridian Public Library?",
+      "expected_answer": "The list price of the item plus a 5 dollar processing fee.",
+      "required_evidence": [
+        {
+          "filename": "meridian_library_policy.pdf",
+          "page": 2
+        }
+      ],
+      "retrieved_top_k": [
+        {
+          "filename": "meridian_library_policy.pdf",
+          "page": 2,
+          "chunk_id": "doc_37e86cfbde535de3:p2:c0",
+          "score": 0.7145
+        },
+        {
+          "filename": "meridian_library_policy.pdf",
+          "page": 1,
+          "chunk_id": "doc_37e86cfbde535de3:p1:c0",
+          "score": 0.5014
+        },
+        {
+          "filename": "meridian_library_policy.pdf",
+          "page": 3,
+          "chunk_id": "doc_37e86cfbde535de3:p3:c0",
+          "score": 0.5002
+        },
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 4,
+          "chunk_id": "doc_e8e109aea097634f:p4:c0",
+          "score": 0.2919
+        },
+        {
+          "filename": "aurora_battery_handbook.pdf",
+          "page": 4,
+          "chunk_id": "doc_0506974099453dce:p4:c0",
+          "score": 0.2443
+        }
+      ],
+      "top_score": 0.7145,
+      "gate_passed": true,
+      "retrieval_latency_ms": 10.04,
+      "ask_latency_ms": 12.56,
+      "answer_status": "answered",
+      "error_code": null,
+      "answer": "Mock extractive answer (deterministic; not a generative model): The Meridian Public Library does not charge daily overdue fines on materials for children and young adults. [S1] The replacement charge for a lost item is the list price of the item plus a 5 dollar processing fee. [S1]",
+      "citations": [
+        {
+          "chunk_id": "doc_37e86cfbde535de3:p2:c0",
+          "document_id": "doc_37e86cfbde535de3",
+          "filename": "meridian_library_policy.pdf",
+          "page_number": 2,
+          "excerpt": "Meridian Public Library - Fines, Lost Items and Account Suspension The Meridian Public Library does not charge daily overdue fines on materials for children and young adults. For adult materials, the overdue fine is 0.25 dollars per item per day, up to a maximum of 10 dollars per item. An item that\u2026"
+        }
+      ],
+      "provider_name": "mock",
+      "missing_required_pages": [],
+      "recall_at_5": 1.0,
+      "all_evidence_hit": true,
+      "answered": true,
+      "citation_check": {
+        "markers": [
+          "S1"
+        ],
+        "emitted": 1,
+        "valid": 1,
+        "has_citations": true,
+        "alignment_errors": [],
+        "all_valid": true
+      },
+      "claim_check": {
+        "claims": [
+          {
+            "claim": "The Meridian Public Library does not charge daily overdue fines on materials for children and young adults.",
+            "markers": [
+              "S1"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_37e86cfbde535de3:p2:c0"
+          },
+          {
+            "claim": "The replacement charge for a lost item is the list price of the item plus a 5 dollar processing fee.",
+            "markers": [
+              "S1"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_37e86cfbde535de3:p2:c0"
+          }
+        ],
+        "claims_total": 2,
+        "claims_supported": 2,
+        "all_supported": true
+      },
+      "missing_expected_terms": [],
+      "correct_auto": true,
+      "cited_gold_pages": [
+        [
+          "meridian_library_policy.pdf",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "F09",
+      "category": "single_document",
+      "label_status": "answerable",
+      "question": "How much do for-profit groups pay to use the community room?",
+      "expected_answer": "40 dollars per hour.",
+      "required_evidence": [
+        {
+          "filename": "meridian_library_policy.pdf",
+          "page": 3
+        }
+      ],
+      "retrieved_top_k": [
+        {
+          "filename": "meridian_library_policy.pdf",
+          "page": 3,
+          "chunk_id": "doc_37e86cfbde535de3:p3:c0",
+          "score": 0.5268
+        },
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 4,
+          "chunk_id": "doc_e8e109aea097634f:p4:c0",
+          "score": 0.2503
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 4,
+          "chunk_id": "doc_f6161eeb0f556205:p4:c0",
+          "score": 0.2378
+        },
+        {
+          "filename": "meridian_library_policy.pdf",
+          "page": 1,
+          "chunk_id": "doc_37e86cfbde535de3:p1:c0",
+          "score": 0.2324
+        },
+        {
+          "filename": "meridian_library_policy.pdf",
+          "page": 2,
+          "chunk_id": "doc_37e86cfbde535de3:p2:c0",
+          "score": 0.2192
+        }
+      ],
+      "top_score": 0.5268,
+      "gate_passed": true,
+      "retrieval_latency_ms": 11.15,
+      "ask_latency_ms": 11.69,
+      "answer_status": "answered",
+      "error_code": null,
+      "answer": "Mock extractive answer (deterministic; not a generative model): The community room seats up to 150 people and is free for registered nonprofit organizations; for-profit groups pay 40 dollars per hour. [S1]",
+      "citations": [
+        {
+          "chunk_id": "doc_37e86cfbde535de3:p3:c0",
+          "document_id": "doc_37e86cfbde535de3",
+          "filename": "meridian_library_policy.pdf",
+          "page_number": 3,
+          "excerpt": "Meridian Public Library - Meeting Rooms and Technology Meridian Public Library offers two study rooms that may be reserved for 2 hours per day per member. The community room seats up to 150 people and is free for registered nonprofit organizations; for-profit groups pay 40 dollars per hour. The lib\u2026"
+        }
+      ],
+      "provider_name": "mock",
+      "missing_required_pages": [],
+      "recall_at_5": 1.0,
+      "all_evidence_hit": true,
+      "answered": true,
+      "citation_check": {
+        "markers": [
+          "S1"
+        ],
+        "emitted": 1,
+        "valid": 1,
+        "has_citations": true,
+        "alignment_errors": [],
+        "all_valid": true
+      },
+      "claim_check": {
+        "claims": [
+          {
+            "claim": "The community room seats up to 150 people and is free for registered nonprofit organizations; for-profit groups pay 40 dollars per hour.",
+            "markers": [
+              "S1"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_37e86cfbde535de3:p3:c0"
+          }
+        ],
+        "claims_total": 1,
+        "claims_supported": 1,
+        "all_supported": true
+      },
+      "missing_expected_terms": [],
+      "correct_auto": true,
+      "cited_gold_pages": [
+        [
+          "meridian_library_policy.pdf",
+          3
+        ]
+      ]
+    },
+    {
+      "id": "F10",
+      "category": "single_document",
+      "label_status": "answerable",
+      "question": "How much does a day pass cost on Helios Regional Transit?",
+      "expected_answer": "5.50 dollars.",
+      "required_evidence": [
+        {
+          "filename": "helios_transit_guide.pdf",
+          "page": 1
+        }
+      ],
+      "retrieved_top_k": [
+        {
+          "filename": "helios_transit_guide.pdf",
+          "page": 1,
+          "chunk_id": "doc_9a0523261da78ab8:p1:c0",
+          "score": 0.8052
+        },
+        {
+          "filename": "helios_transit_guide.pdf",
+          "page": 2,
+          "chunk_id": "doc_9a0523261da78ab8:p2:c0",
+          "score": 0.617
+        },
+        {
+          "filename": "helios_transit_guide.pdf",
+          "page": 3,
+          "chunk_id": "doc_9a0523261da78ab8:p3:c0",
+          "score": 0.5818
+        },
+        {
+          "filename": "meridian_library_policy.pdf",
+          "page": 2,
+          "chunk_id": "doc_37e86cfbde535de3:p2:c0",
+          "score": 0.2957
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 4,
+          "chunk_id": "doc_f6161eeb0f556205:p4:c0",
+          "score": 0.2564
+        }
+      ],
+      "top_score": 0.8052,
+      "gate_passed": true,
+      "retrieval_latency_ms": 9.5,
+      "ask_latency_ms": 10.93,
+      "answer_status": "answered",
+      "error_code": null,
+      "answer": "Mock extractive answer (deterministic; not a generative model): Helios Regional Transit operates 28 bus routes across the region. [S1] A one-way fixed route fare is 2.25 dollars, and a day pass costs 5.50 dollars. [S1]",
+      "citations": [
+        {
+          "chunk_id": "doc_9a0523261da78ab8:p1:c0",
+          "document_id": "doc_9a0523261da78ab8",
+          "filename": "helios_transit_guide.pdf",
+          "page_number": 1,
+          "excerpt": "Helios Regional Transit - Routes and Fares Helios Regional Transit operates 28 bus routes across the region. A one-way fixed route fare is 2.25 dollars, and a day pass costs 5.50 dollars. Riders who qualify for the reduced fare program pay 1.10 dollars per trip. Children under 6 years of age ride f\u2026"
+        }
+      ],
+      "provider_name": "mock",
+      "missing_required_pages": [],
+      "recall_at_5": 1.0,
+      "all_evidence_hit": true,
+      "answered": true,
+      "citation_check": {
+        "markers": [
+          "S1"
+        ],
+        "emitted": 1,
+        "valid": 1,
+        "has_citations": true,
+        "alignment_errors": [],
+        "all_valid": true
+      },
+      "claim_check": {
+        "claims": [
+          {
+            "claim": "Helios Regional Transit operates 28 bus routes across the region.",
+            "markers": [
+              "S1"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_9a0523261da78ab8:p1:c0"
+          },
+          {
+            "claim": "A one-way fixed route fare is 2.25 dollars, and a day pass costs 5.50 dollars.",
+            "markers": [
+              "S1"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_9a0523261da78ab8:p1:c0"
+          }
+        ],
+        "claims_total": 2,
+        "claims_supported": 2,
+        "all_supported": true
+      },
+      "missing_expected_terms": [],
+      "correct_auto": true,
+      "cited_gold_pages": [
+        [
+          "helios_transit_guide.pdf",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "F11",
+      "category": "single_document",
+      "label_status": "answerable",
+      "question": "How many days in advance may paratransit trips be booked?",
+      "expected_answer": "Up to 7 days in advance (and at least 24 hours before travel).",
+      "required_evidence": [
+        {
+          "filename": "helios_transit_guide.pdf",
+          "page": 2
+        }
+      ],
+      "retrieved_top_k": [
+        {
+          "filename": "helios_transit_guide.pdf",
+          "page": 2,
+          "chunk_id": "doc_9a0523261da78ab8:p2:c0",
+          "score": 0.443
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 2,
+          "chunk_id": "doc_f6161eeb0f556205:p2:c0",
+          "score": 0.3343
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 3,
+          "chunk_id": "doc_f6161eeb0f556205:p3:c0",
+          "score": 0.3131
+        },
+        {
+          "filename": "helios_transit_guide.pdf",
+          "page": 1,
+          "chunk_id": "doc_9a0523261da78ab8:p1:c0",
+          "score": 0.3125
+        },
+        {
+          "filename": "helios_transit_guide.pdf",
+          "page": 3,
+          "chunk_id": "doc_9a0523261da78ab8:p3:c0",
+          "score": 0.2957
+        }
+      ],
+      "top_score": 0.443,
+      "gate_passed": true,
+      "retrieval_latency_ms": 9.25,
+      "ask_latency_ms": 11.14,
+      "answer_status": "answered",
+      "error_code": null,
+      "answer": "Mock extractive answer (deterministic; not a generative model): Paratransit service is available to riders who cannot use fixed route buses; trips may be booked up to 7 days in advance and at least 24 hours before travel. [S1]",
+      "citations": [
+        {
+          "chunk_id": "doc_9a0523261da78ab8:p2:c0",
+          "document_id": "doc_9a0523261da78ab8",
+          "filename": "helios_transit_guide.pdf",
+          "page_number": 2,
+          "excerpt": "Helios Regional Transit - Accessibility, Bicycles and On-Demand Service All Helios buses are low-floor and equipped with ramps and two wheelchair securement positions. Paratransit service is available to riders who cannot use fixed route buses; trips may be booked up to 7 days in advance and at lea\u2026"
+        }
+      ],
+      "provider_name": "mock",
+      "missing_required_pages": [],
+      "recall_at_5": 1.0,
+      "all_evidence_hit": true,
+      "answered": true,
+      "citation_check": {
+        "markers": [
+          "S1"
+        ],
+        "emitted": 1,
+        "valid": 1,
+        "has_citations": true,
+        "alignment_errors": [],
+        "all_valid": true
+      },
+      "claim_check": {
+        "claims": [
+          {
+            "claim": "Paratransit service is available to riders who cannot use fixed route buses; trips may be booked up to 7 days in advance and at least 24 hours before travel.",
+            "markers": [
+              "S1"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_9a0523261da78ab8:p2:c0"
+          }
+        ],
+        "claims_total": 1,
+        "claims_supported": 1,
+        "all_supported": true
+      },
+      "missing_expected_terms": [],
+      "correct_auto": true,
+      "cited_gold_pages": [
+        [
+          "helios_transit_guide.pdf",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "F12",
+      "category": "single_document",
+      "label_status": "answerable",
+      "question": "How long are items kept at lost and found?",
+      "expected_answer": "30 days at the downtown transit center.",
+      "required_evidence": [
+        {
+          "filename": "helios_transit_guide.pdf",
+          "page": 3
+        }
+      ],
+      "retrieved_top_k": [
+        {
+          "filename": "meridian_library_policy.pdf",
+          "page": 2,
+          "chunk_id": "doc_37e86cfbde535de3:p2:c0",
+          "score": 0.3212
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 5,
+          "chunk_id": "doc_f6161eeb0f556205:p5:c0",
+          "score": 0.2102
+        },
+        {
+          "filename": "meridian_library_policy.pdf",
+          "page": 1,
+          "chunk_id": "doc_37e86cfbde535de3:p1:c0",
+          "score": 0.2056
+        },
+        {
+          "filename": "aurora_battery_handbook.pdf",
+          "page": 3,
+          "chunk_id": "doc_0506974099453dce:p3:c0",
+          "score": 0.1605
+        },
+        {
+          "filename": "aurora_battery_handbook.pdf",
+          "page": 4,
+          "chunk_id": "doc_0506974099453dce:p4:c0",
+          "score": 0.1542
+        }
+      ],
+      "top_score": 0.3212,
+      "gate_passed": false,
+      "retrieval_latency_ms": 10.78,
+      "ask_latency_ms": 11.01,
+      "answer_status": "insufficient_evidence",
+      "error_code": "insufficient_evidence",
+      "answer": "The provided documents do not contain enough evidence to answer this question.",
+      "citations": [],
+      "provider_name": "mock",
+      "missing_required_pages": [
+        {
+          "filename": "helios_transit_guide.pdf",
+          "page": 3
+        }
+      ],
+      "recall_at_5": 0.0,
+      "all_evidence_hit": false,
+      "answered": false,
+      "citation_check": {
+        "markers": [],
+        "emitted": 0,
+        "valid": 0,
+        "has_citations": false,
+        "alignment_errors": [],
+        "all_valid": false
+      },
+      "claim_check": null,
+      "correct_auto": false,
+      "missing_expected_terms": [
+        "30 days"
+      ]
+    },
+    {
+      "id": "F13",
+      "category": "single_document",
+      "label_status": "answerable",
+      "question": "What monthly uptime does Veridian commit to for Enterprise customers?",
+      "expected_answer": "99.95 percent.",
+      "required_evidence": [
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 2
+        }
+      ],
+      "retrieved_top_k": [
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 1,
+          "chunk_id": "doc_f6161eeb0f556205:p1:c0",
+          "score": 0.6367
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 4,
+          "chunk_id": "doc_f6161eeb0f556205:p4:c0",
+          "score": 0.6153
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 3,
+          "chunk_id": "doc_f6161eeb0f556205:p3:c0",
+          "score": 0.5659
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 2,
+          "chunk_id": "doc_f6161eeb0f556205:p2:c0",
+          "score": 0.5601
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 5,
+          "chunk_id": "doc_f6161eeb0f556205:p5:c0",
+          "score": 0.4731
+        }
+      ],
+      "top_score": 0.6367,
+      "gate_passed": true,
+      "retrieval_latency_ms": 10.27,
+      "ask_latency_ms": 12.14,
+      "answer_status": "answered",
+      "error_code": null,
+      "answer": "Mock extractive answer (deterministic; not a generative model): Veridian commits to a monthly uptime of 99.9 percent for Standard customers and 99.95 percent for Enterprise customers. [S4]",
+      "citations": [
+        {
+          "chunk_id": "doc_f6161eeb0f556205:p2:c0",
+          "document_id": "doc_f6161eeb0f556205",
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page_number": 2,
+          "excerpt": "Veridian Climate Data Platform - Uptime and Performance Commitments Veridian commits to a monthly uptime of 99.9 percent for Standard customers and 99.95 percent for Enterprise customers. The DataSense API latency target is a 95th percentile response time under 400 milliseconds for successful reque\u2026"
+        }
+      ],
+      "provider_name": "mock",
+      "missing_required_pages": [],
+      "recall_at_5": 1.0,
+      "all_evidence_hit": true,
+      "answered": true,
+      "citation_check": {
+        "markers": [
+          "S4"
+        ],
+        "emitted": 1,
+        "valid": 1,
+        "has_citations": true,
+        "alignment_errors": [],
+        "all_valid": true
+      },
+      "claim_check": {
+        "claims": [
+          {
+            "claim": "Veridian commits to a monthly uptime of 99.9 percent for Standard customers and 99.95 percent for Enterprise customers.",
+            "markers": [
+              "S4"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_f6161eeb0f556205:p2:c0"
+          }
+        ],
+        "claims_total": 1,
+        "claims_supported": 1,
+        "all_supported": true
+      },
+      "missing_expected_terms": [],
+      "correct_auto": true,
+      "cited_gold_pages": [
+        [
+          "veridian_cloud_energy_sla.pdf",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "F14",
+      "category": "single_document",
+      "label_status": "answerable",
+      "question": "What is the initial response time for Severity 2 incidents?",
+      "expected_answer": "1 hour during business hours.",
+      "required_evidence": [
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 3
+        }
+      ],
+      "retrieved_top_k": [
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 3,
+          "chunk_id": "doc_f6161eeb0f556205:p3:c0",
+          "score": 0.5796
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 2,
+          "chunk_id": "doc_f6161eeb0f556205:p2:c0",
+          "score": 0.3401
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 1,
+          "chunk_id": "doc_f6161eeb0f556205:p1:c0",
+          "score": 0.1996
+        },
+        {
+          "filename": "aurora_battery_handbook.pdf",
+          "page": 3,
+          "chunk_id": "doc_0506974099453dce:p3:c0",
+          "score": 0.1765
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 4,
+          "chunk_id": "doc_f6161eeb0f556205:p4:c0",
+          "score": 0.1504
+        }
+      ],
+      "top_score": 0.5796,
+      "gate_passed": true,
+      "retrieval_latency_ms": 10.54,
+      "ask_latency_ms": 10.94,
+      "answer_status": "answered",
+      "error_code": null,
+      "answer": "Mock extractive answer (deterministic; not a generative model): The initial response time for Severity 2 incidents is 1 hour during business hours; Severity 2 incidents are defined as major feature degradation. [S1]",
+      "citations": [
+        {
+          "chunk_id": "doc_f6161eeb0f556205:p3:c0",
+          "document_id": "doc_f6161eeb0f556205",
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page_number": 3,
+          "excerpt": "Veridian Climate Data Platform - Support and Incident Response Veridian provides 24/7 support for Severity 1 incidents, which are defined as complete outage of the production platform. The initial response time for Severity 1 incidents is 15 minutes. The initial response time for Severity 2 inciden\u2026"
+        }
+      ],
+      "provider_name": "mock",
+      "missing_required_pages": [],
+      "recall_at_5": 1.0,
+      "all_evidence_hit": true,
+      "answered": true,
+      "citation_check": {
+        "markers": [
+          "S1"
+        ],
+        "emitted": 1,
+        "valid": 1,
+        "has_citations": true,
+        "alignment_errors": [],
+        "all_valid": true
+      },
+      "claim_check": {
+        "claims": [
+          {
+            "claim": "The initial response time for Severity 2 incidents is 1 hour during business hours; Severity 2 incidents are defined as major feature degradation.",
+            "markers": [
+              "S1"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_f6161eeb0f556205:p3:c0"
+          }
+        ],
+        "claims_total": 1,
+        "claims_supported": 1,
+        "all_supported": true
+      },
+      "missing_expected_terms": [],
+      "correct_auto": true,
+      "cited_gold_pages": [
+        [
+          "veridian_cloud_energy_sla.pdf",
+          3
+        ]
+      ]
+    },
+    {
+      "id": "F15",
+      "category": "single_document",
+      "label_status": "answerable",
+      "question": "How long is customer data retained after termination?",
+      "expected_answer": "30 days, to allow export, and is then deleted.",
+      "required_evidence": [
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 5
+        }
+      ],
+      "retrieved_top_k": [
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 5,
+          "chunk_id": "doc_f6161eeb0f556205:p5:c0",
+          "score": 0.4412
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 3,
+          "chunk_id": "doc_f6161eeb0f556205:p3:c0",
+          "score": 0.3286
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 2,
+          "chunk_id": "doc_f6161eeb0f556205:p2:c0",
+          "score": 0.3012
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 1,
+          "chunk_id": "doc_f6161eeb0f556205:p1:c0",
+          "score": 0.2565
+        },
+        {
+          "filename": "aurora_battery_handbook.pdf",
+          "page": 3,
+          "chunk_id": "doc_0506974099453dce:p3:c0",
+          "score": 0.2394
+        }
+      ],
+      "top_score": 0.4412,
+      "gate_passed": true,
+      "retrieval_latency_ms": 10.24,
+      "ask_latency_ms": 10.64,
+      "answer_status": "answered",
+      "error_code": null,
+      "answer": "Mock extractive answer (deterministic; not a generative model): After termination, customer data is retained for 30 days to allow export and is then deleted. [S1]",
+      "citations": [
+        {
+          "chunk_id": "doc_f6161eeb0f556205:p5:c0",
+          "document_id": "doc_f6161eeb0f556205",
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page_number": 5,
+          "excerpt": "Veridian Climate Data Platform - Data Protection and Termination Customer data is stored in the Veridian Frankfurt region and encrypted at rest with AES-256 encryption. Backups are taken every 6 hours and replicated to a second data center. Veridian holds a SOC 2 Type II attestation that is audited\u2026"
+        }
+      ],
+      "provider_name": "mock",
+      "missing_required_pages": [],
+      "recall_at_5": 1.0,
+      "all_evidence_hit": true,
+      "answered": true,
+      "citation_check": {
+        "markers": [
+          "S1"
+        ],
+        "emitted": 1,
+        "valid": 1,
+        "has_citations": true,
+        "alignment_errors": [],
+        "all_valid": true
+      },
+      "claim_check": {
+        "claims": [
+          {
+            "claim": "After termination, customer data is retained for 30 days to allow export and is then deleted.",
+            "markers": [
+              "S1"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_f6161eeb0f556205:p5:c0"
+          }
+        ],
+        "claims_total": 1,
+        "claims_supported": 1,
+        "all_supported": true
+      },
+      "missing_expected_terms": [],
+      "correct_auto": true,
+      "cited_gold_pages": [
+        [
+          "veridian_cloud_energy_sla.pdf",
+          5
+        ]
+      ]
+    },
+    {
+      "id": "F16",
+      "category": "cross_document",
+      "label_status": "answerable",
+      "question": "What is the warranty period for the Aurora Home Battery, and what is the monthly uptime for Standard customers under the Veridian agreement?",
+      "expected_answer": "The Aurora Home Battery warranty period is 10 years; Standard customers receive 99.9 percent monthly uptime under the Veridian agreement.",
+      "required_evidence": [
+        {
+          "filename": "aurora_battery_handbook.pdf",
+          "page": 3
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 2
+        }
+      ],
+      "retrieved_top_k": [
+        {
+          "filename": "aurora_battery_handbook.pdf",
+          "page": 3,
+          "chunk_id": "doc_0506974099453dce:p3:c0",
+          "score": 0.7614
+        },
+        {
+          "filename": "aurora_battery_handbook.pdf",
+          "page": 4,
+          "chunk_id": "doc_0506974099453dce:p4:c0",
+          "score": 0.604
+        },
+        {
+          "filename": "aurora_battery_handbook.pdf",
+          "page": 1,
+          "chunk_id": "doc_0506974099453dce:p1:c0",
+          "score": 0.5471
+        },
+        {
+          "filename": "aurora_battery_handbook.pdf",
+          "page": 2,
+          "chunk_id": "doc_0506974099453dce:p2:c0",
+          "score": 0.4825
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 1,
+          "chunk_id": "doc_f6161eeb0f556205:p1:c0",
+          "score": 0.4168
+        }
+      ],
+      "top_score": 0.7614,
+      "gate_passed": true,
+      "retrieval_latency_ms": 12.82,
+      "ask_latency_ms": 13.63,
+      "answer_status": "insufficient_evidence",
+      "error_code": null,
+      "answer": "The provided documents do not contain enough evidence to answer this question.",
+      "citations": [],
+      "provider_name": "mock",
+      "missing_required_pages": [
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 2
+        }
+      ],
+      "recall_at_5": 0.5,
+      "all_evidence_hit": false,
+      "answered": false,
+      "citation_check": {
+        "markers": [],
+        "emitted": 0,
+        "valid": 0,
+        "has_citations": false,
+        "alignment_errors": [],
+        "all_valid": false
+      },
+      "claim_check": null,
+      "correct_auto": false,
+      "missing_expected_terms": [
+        "10 years",
+        "99.9 percent"
+      ]
+    },
+    {
+      "id": "F17",
+      "category": "cross_document",
+      "label_status": "answerable",
+      "question": "What is the overdue fine for adult materials at Meridian Public Library, and what is the fixed route fare on Helios Regional Transit?",
+      "expected_answer": "The adult overdue fine is 0.25 dollars per item per day (maximum 10 dollars per item); the fixed route fare is 2.25 dollars.",
+      "required_evidence": [
+        {
+          "filename": "meridian_library_policy.pdf",
+          "page": 2
+        },
+        {
+          "filename": "helios_transit_guide.pdf",
+          "page": 1
+        }
+      ],
+      "retrieved_top_k": [
+        {
+          "filename": "meridian_library_policy.pdf",
+          "page": 2,
+          "chunk_id": "doc_37e86cfbde535de3:p2:c0",
+          "score": 0.7015
+        },
+        {
+          "filename": "helios_transit_guide.pdf",
+          "page": 1,
+          "chunk_id": "doc_9a0523261da78ab8:p1:c0",
+          "score": 0.5755
+        },
+        {
+          "filename": "meridian_library_policy.pdf",
+          "page": 3,
+          "chunk_id": "doc_37e86cfbde535de3:p3:c0",
+          "score": 0.4993
+        },
+        {
+          "filename": "meridian_library_policy.pdf",
+          "page": 1,
+          "chunk_id": "doc_37e86cfbde535de3:p1:c0",
+          "score": 0.4941
+        },
+        {
+          "filename": "helios_transit_guide.pdf",
+          "page": 2,
+          "chunk_id": "doc_9a0523261da78ab8:p2:c0",
+          "score": 0.4902
+        }
+      ],
+      "top_score": 0.7015,
+      "gate_passed": true,
+      "retrieval_latency_ms": 12.22,
+      "ask_latency_ms": 13.9,
+      "answer_status": "answered",
+      "error_code": null,
+      "answer": "Mock extractive answer (deterministic; not a generative model): The Meridian Public Library does not charge daily overdue fines on materials for children and young adults. [S1] Helios Regional Transit operates 28 bus routes across the region. [S2] A one-way fixed route fare is 2.25 dollars, and a day pass costs 5.50 dollars. [S2]",
+      "citations": [
+        {
+          "chunk_id": "doc_37e86cfbde535de3:p2:c0",
+          "document_id": "doc_37e86cfbde535de3",
+          "filename": "meridian_library_policy.pdf",
+          "page_number": 2,
+          "excerpt": "Meridian Public Library - Fines, Lost Items and Account Suspension The Meridian Public Library does not charge daily overdue fines on materials for children and young adults. For adult materials, the overdue fine is 0.25 dollars per item per day, up to a maximum of 10 dollars per item. An item that\u2026"
+        },
+        {
+          "chunk_id": "doc_9a0523261da78ab8:p1:c0",
+          "document_id": "doc_9a0523261da78ab8",
+          "filename": "helios_transit_guide.pdf",
+          "page_number": 1,
+          "excerpt": "Helios Regional Transit - Routes and Fares Helios Regional Transit operates 28 bus routes across the region. A one-way fixed route fare is 2.25 dollars, and a day pass costs 5.50 dollars. Riders who qualify for the reduced fare program pay 1.10 dollars per trip. Children under 6 years of age ride f\u2026"
+        }
+      ],
+      "provider_name": "mock",
+      "missing_required_pages": [],
+      "recall_at_5": 1.0,
+      "all_evidence_hit": true,
+      "answered": true,
+      "citation_check": {
+        "markers": [
+          "S1",
+          "S2"
+        ],
+        "emitted": 2,
+        "valid": 2,
+        "has_citations": true,
+        "alignment_errors": [],
+        "all_valid": true
+      },
+      "claim_check": {
+        "claims": [
+          {
+            "claim": "The Meridian Public Library does not charge daily overdue fines on materials for children and young adults.",
+            "markers": [
+              "S1"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_37e86cfbde535de3:p2:c0"
+          },
+          {
+            "claim": "Helios Regional Transit operates 28 bus routes across the region.",
+            "markers": [
+              "S2"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_9a0523261da78ab8:p1:c0"
+          },
+          {
+            "claim": "A one-way fixed route fare is 2.25 dollars, and a day pass costs 5.50 dollars.",
+            "markers": [
+              "S2"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_9a0523261da78ab8:p1:c0"
+          }
+        ],
+        "claims_total": 3,
+        "claims_supported": 3,
+        "all_supported": true
+      },
+      "missing_expected_terms": [
+        "0.25 dollars per item per day"
+      ],
+      "correct_auto": false,
+      "cited_gold_pages": [
+        [
+          "helios_transit_guide.pdf",
+          1
+        ],
+        [
+          "meridian_library_policy.pdf",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "F18",
+      "category": "cross_document",
+      "label_status": "answerable",
+      "question": "What is the Cascade Valley Water District leak response time, and what is the initial response time for a Severity 1 incident at Veridian?",
+      "expected_answer": "The Cascade Valley Water District target leak response time is within 2 hours; Veridian's initial response time for Severity 1 incidents is 15 minutes.",
+      "required_evidence": [
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 4
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 3
+        }
+      ],
+      "retrieved_top_k": [
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 4,
+          "chunk_id": "doc_e8e109aea097634f:p4:c0",
+          "score": 0.6146
+        },
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 2,
+          "chunk_id": "doc_e8e109aea097634f:p2:c0",
+          "score": 0.5723
+        },
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 1,
+          "chunk_id": "doc_e8e109aea097634f:p1:c0",
+          "score": 0.5632
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 3,
+          "chunk_id": "doc_f6161eeb0f556205:p3:c0",
+          "score": 0.5319
+        },
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 3,
+          "chunk_id": "doc_e8e109aea097634f:p3:c0",
+          "score": 0.53
+        }
+      ],
+      "top_score": 0.6146,
+      "gate_passed": true,
+      "retrieval_latency_ms": 14.79,
+      "ask_latency_ms": 13.26,
+      "answer_status": "answered",
+      "error_code": null,
+      "answer": "Mock extractive answer (deterministic; not a generative model): Service The Cascade Valley Water District offers a rebate of 120 dollars for smart irrigation controllers and 75 dollars for high-efficiency toilets. [S1] The district target leak response time is within 2 hours of the call. [S1] Veridian provides 24/7 support for Severity 1 incidents, which are defined as complete outage of the production platform. [S4] The initial response time for Severity 1 incidents is 15 minutes. [S4]",
+      "citations": [
+        {
+          "chunk_id": "doc_e8e109aea097634f:p4:c0",
+          "document_id": "doc_e8e109aea097634f",
+          "filename": "cascade_water_utility_report.pdf",
+          "page_number": 4,
+          "excerpt": "Cascade Valley Water District - Conservation Programs and Customer Service The Cascade Valley Water District offers a rebate of 120 dollars for smart irrigation controllers and 75 dollars for high-efficiency toilets. The rebate program is funded at 250,000 dollars per year and is available to resid\u2026"
+        },
+        {
+          "chunk_id": "doc_f6161eeb0f556205:p3:c0",
+          "document_id": "doc_f6161eeb0f556205",
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page_number": 3,
+          "excerpt": "Veridian Climate Data Platform - Support and Incident Response Veridian provides 24/7 support for Severity 1 incidents, which are defined as complete outage of the production platform. The initial response time for Severity 1 incidents is 15 minutes. The initial response time for Severity 2 inciden\u2026"
+        }
+      ],
+      "provider_name": "mock",
+      "missing_required_pages": [],
+      "recall_at_5": 1.0,
+      "all_evidence_hit": true,
+      "answered": true,
+      "citation_check": {
+        "markers": [
+          "S1",
+          "S4"
+        ],
+        "emitted": 2,
+        "valid": 2,
+        "has_citations": true,
+        "alignment_errors": [],
+        "all_valid": true
+      },
+      "claim_check": {
+        "claims": [
+          {
+            "claim": "Service The Cascade Valley Water District offers a rebate of 120 dollars for smart irrigation controllers and 75 dollars for high-efficiency toilets.",
+            "markers": [
+              "S1"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_e8e109aea097634f:p4:c0"
+          },
+          {
+            "claim": "The district target leak response time is within 2 hours of the call.",
+            "markers": [
+              "S1"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_e8e109aea097634f:p4:c0"
+          },
+          {
+            "claim": "Veridian provides 24/7 support for Severity 1 incidents, which are defined as complete outage of the production platform.",
+            "markers": [
+              "S4"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_f6161eeb0f556205:p3:c0"
+          },
+          {
+            "claim": "The initial response time for Severity 1 incidents is 15 minutes.",
+            "markers": [
+              "S4"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_f6161eeb0f556205:p3:c0"
+          }
+        ],
+        "claims_total": 4,
+        "claims_supported": 4,
+        "all_supported": true
+      },
+      "missing_expected_terms": [],
+      "correct_auto": true,
+      "cited_gold_pages": [
+        [
+          "cascade_water_utility_report.pdf",
+          4
+        ],
+        [
+          "veridian_cloud_energy_sla.pdf",
+          3
+        ]
+      ]
+    },
+    {
+      "id": "F19",
+      "category": "cross_document",
+      "label_status": "answerable",
+      "question": "How many items can a Meridian Public Library member borrow at a time, and what is the maximum service credit Veridian provides?",
+      "expected_answer": "A member can borrow up to 10 items at a time; the maximum Veridian service credit is 50 percent of the monthly subscription fee.",
+      "required_evidence": [
+        {
+          "filename": "meridian_library_policy.pdf",
+          "page": 1
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 4
+        }
+      ],
+      "retrieved_top_k": [
+        {
+          "filename": "meridian_library_policy.pdf",
+          "page": 1,
+          "chunk_id": "doc_37e86cfbde535de3:p1:c0",
+          "score": 0.6387
+        },
+        {
+          "filename": "meridian_library_policy.pdf",
+          "page": 2,
+          "chunk_id": "doc_37e86cfbde535de3:p2:c0",
+          "score": 0.5411
+        },
+        {
+          "filename": "meridian_library_policy.pdf",
+          "page": 3,
+          "chunk_id": "doc_37e86cfbde535de3:p3:c0",
+          "score": 0.5228
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 4,
+          "chunk_id": "doc_f6161eeb0f556205:p4:c0",
+          "score": 0.4333
+        },
+        {
+          "filename": "helios_transit_guide.pdf",
+          "page": 3,
+          "chunk_id": "doc_9a0523261da78ab8:p3:c0",
+          "score": 0.2678
+        }
+      ],
+      "top_score": 0.6387,
+      "gate_passed": true,
+      "retrieval_latency_ms": 13.36,
+      "ask_latency_ms": 14.79,
+      "answer_status": "answered",
+      "error_code": null,
+      "answer": "Mock extractive answer (deterministic; not a generative model): A member may borrow up to 10 items at a time. [S1] Meridian Public Library offers two study rooms that may be reserved for 2 hours per day per member. [S3] The library provides a 3D printer that costs 0.10 dollars per gram of filament used. [S3] The maximum service credit is 50 percent of the monthly subscription fee. [S4]",
+      "citations": [
+        {
+          "chunk_id": "doc_37e86cfbde535de3:p1:c0",
+          "document_id": "doc_37e86cfbde535de3",
+          "filename": "meridian_library_policy.pdf",
+          "page_number": 1,
+          "excerpt": "Meridian Public Library - Membership and Borrowing Any resident of Meridian County may obtain a Meridian Public Library card free of charge with proof of address. A member may borrow up to 10 items at a time. The loan period for books and audiobooks is 21 days, and a member may renew each item up t\u2026"
+        },
+        {
+          "chunk_id": "doc_37e86cfbde535de3:p3:c0",
+          "document_id": "doc_37e86cfbde535de3",
+          "filename": "meridian_library_policy.pdf",
+          "page_number": 3,
+          "excerpt": "Meridian Public Library - Meeting Rooms and Technology Meridian Public Library offers two study rooms that may be reserved for 2 hours per day per member. The community room seats up to 150 people and is free for registered nonprofit organizations; for-profit groups pay 40 dollars per hour. The lib\u2026"
+        },
+        {
+          "chunk_id": "doc_f6161eeb0f556205:p4:c0",
+          "document_id": "doc_f6161eeb0f556205",
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page_number": 4,
+          "excerpt": "Veridian Climate Data Platform - Service Credits Veridian provides service credits as a percentage of the monthly subscription fee. For Standard customers, Veridian issues a 10 percent credit if monthly uptime falls below 99.9 percent and a 25 percent credit if uptime falls below 99.0 percent. For\u2026"
+        }
+      ],
+      "provider_name": "mock",
+      "missing_required_pages": [],
+      "recall_at_5": 1.0,
+      "all_evidence_hit": true,
+      "answered": true,
+      "citation_check": {
+        "markers": [
+          "S1",
+          "S3",
+          "S4"
+        ],
+        "emitted": 3,
+        "valid": 3,
+        "has_citations": true,
+        "alignment_errors": [],
+        "all_valid": true
+      },
+      "claim_check": {
+        "claims": [
+          {
+            "claim": "A member may borrow up to 10 items at a time.",
+            "markers": [
+              "S1"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_37e86cfbde535de3:p1:c0"
+          },
+          {
+            "claim": "Meridian Public Library offers two study rooms that may be reserved for 2 hours per day per member.",
+            "markers": [
+              "S3"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_37e86cfbde535de3:p3:c0"
+          },
+          {
+            "claim": "The library provides a 3D printer that costs 0.10 dollars per gram of filament used.",
+            "markers": [
+              "S3"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_37e86cfbde535de3:p3:c0"
+          },
+          {
+            "claim": "The maximum service credit is 50 percent of the monthly subscription fee.",
+            "markers": [
+              "S4"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_f6161eeb0f556205:p4:c0"
+          }
+        ],
+        "claims_total": 4,
+        "claims_supported": 4,
+        "all_supported": true
+      },
+      "missing_expected_terms": [],
+      "correct_auto": true,
+      "cited_gold_pages": [
+        [
+          "meridian_library_policy.pdf",
+          1
+        ],
+        [
+          "veridian_cloud_energy_sla.pdf",
+          4
+        ]
+      ]
+    },
+    {
+      "id": "F20",
+      "category": "cross_document",
+      "label_status": "answerable",
+      "question": "How can riders pay on Helios Regional Transit, and what is the loan period at Meridian Public Library?",
+      "expected_answer": "Riders can pay with cash, a reloadable Helios tap card, or the Helios mobile app; the Meridian Public Library loan period is 21 days.",
+      "required_evidence": [
+        {
+          "filename": "helios_transit_guide.pdf",
+          "page": 3
+        },
+        {
+          "filename": "meridian_library_policy.pdf",
+          "page": 1
+        }
+      ],
+      "retrieved_top_k": [
+        {
+          "filename": "helios_transit_guide.pdf",
+          "page": 1,
+          "chunk_id": "doc_9a0523261da78ab8:p1:c0",
+          "score": 0.6333
+        },
+        {
+          "filename": "helios_transit_guide.pdf",
+          "page": 3,
+          "chunk_id": "doc_9a0523261da78ab8:p3:c0",
+          "score": 0.6282
+        },
+        {
+          "filename": "helios_transit_guide.pdf",
+          "page": 2,
+          "chunk_id": "doc_9a0523261da78ab8:p2:c0",
+          "score": 0.6221
+        },
+        {
+          "filename": "meridian_library_policy.pdf",
+          "page": 1,
+          "chunk_id": "doc_37e86cfbde535de3:p1:c0",
+          "score": 0.5009
+        },
+        {
+          "filename": "meridian_library_policy.pdf",
+          "page": 2,
+          "chunk_id": "doc_37e86cfbde535de3:p2:c0",
+          "score": 0.4398
+        }
+      ],
+      "top_score": 0.6333,
+      "gate_passed": true,
+      "retrieval_latency_ms": 12.07,
+      "ask_latency_ms": 10.5,
+      "answer_status": "answered",
+      "error_code": null,
+      "answer": "Mock extractive answer (deterministic; not a generative model): Helios Regional Transit operates 28 bus routes across the region. [S1] Riders may pay with cash, a reloadable Helios tap card, or the Helios mobile app. [S2] Any resident of Meridian County may obtain a Meridian Public Library card free of charge with proof of address. [S4] The loan period for books and audiobooks is 21 days, and a member may renew each item up to 2 times unless another member has placed a hold. [S4]",
+      "citations": [
+        {
+          "chunk_id": "doc_9a0523261da78ab8:p1:c0",
+          "document_id": "doc_9a0523261da78ab8",
+          "filename": "helios_transit_guide.pdf",
+          "page_number": 1,
+          "excerpt": "Helios Regional Transit - Routes and Fares Helios Regional Transit operates 28 bus routes across the region. A one-way fixed route fare is 2.25 dollars, and a day pass costs 5.50 dollars. Riders who qualify for the reduced fare program pay 1.10 dollars per trip. Children under 6 years of age ride f\u2026"
+        },
+        {
+          "chunk_id": "doc_9a0523261da78ab8:p3:c0",
+          "document_id": "doc_9a0523261da78ab8",
+          "filename": "helios_transit_guide.pdf",
+          "page_number": 3,
+          "excerpt": "Helios Regional Transit - Payment, Pets and Lost and Found Riders may pay with cash, a reloadable Helios tap card, or the Helios mobile app. The agency launched an open payment pilot in March 2026 that lets riders tap a contactless bank card on Route 4. Small pets are allowed on board only inside a\u2026"
+        },
+        {
+          "chunk_id": "doc_37e86cfbde535de3:p1:c0",
+          "document_id": "doc_37e86cfbde535de3",
+          "filename": "meridian_library_policy.pdf",
+          "page_number": 1,
+          "excerpt": "Meridian Public Library - Membership and Borrowing Any resident of Meridian County may obtain a Meridian Public Library card free of charge with proof of address. A member may borrow up to 10 items at a time. The loan period for books and audiobooks is 21 days, and a member may renew each item up t\u2026"
+        }
+      ],
+      "provider_name": "mock",
+      "missing_required_pages": [],
+      "recall_at_5": 1.0,
+      "all_evidence_hit": true,
+      "answered": true,
+      "citation_check": {
+        "markers": [
+          "S1",
+          "S2",
+          "S4"
+        ],
+        "emitted": 3,
+        "valid": 3,
+        "has_citations": true,
+        "alignment_errors": [],
+        "all_valid": true
+      },
+      "claim_check": {
+        "claims": [
+          {
+            "claim": "Helios Regional Transit operates 28 bus routes across the region.",
+            "markers": [
+              "S1"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_9a0523261da78ab8:p1:c0"
+          },
+          {
+            "claim": "Riders may pay with cash, a reloadable Helios tap card, or the Helios mobile app.",
+            "markers": [
+              "S2"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_9a0523261da78ab8:p3:c0"
+          },
+          {
+            "claim": "Any resident of Meridian County may obtain a Meridian Public Library card free of charge with proof of address.",
+            "markers": [
+              "S4"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_37e86cfbde535de3:p1:c0"
+          },
+          {
+            "claim": "The loan period for books and audiobooks is 21 days, and a member may renew each item up to 2 times unless another member has placed a hold.",
+            "markers": [
+              "S4"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_37e86cfbde535de3:p1:c0"
+          }
+        ],
+        "claims_total": 4,
+        "claims_supported": 4,
+        "all_supported": true
+      },
+      "missing_expected_terms": [],
+      "correct_auto": true,
+      "cited_gold_pages": [
+        [
+          "helios_transit_guide.pdf",
+          3
+        ],
+        [
+          "meridian_library_policy.pdf",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "F21",
+      "category": "unsupported",
+      "label_status": "unsupported",
+      "question": "What is the price of the Aurora Home Battery H1 in euros?",
+      "expected_answer": "Unsupported: the corpus gives no price or currency for the Aurora Home Battery.",
+      "required_evidence": [],
+      "retrieved_top_k": [
+        {
+          "filename": "aurora_battery_handbook.pdf",
+          "page": 1,
+          "chunk_id": "doc_0506974099453dce:p1:c0",
+          "score": 0.6978
+        },
+        {
+          "filename": "aurora_battery_handbook.pdf",
+          "page": 4,
+          "chunk_id": "doc_0506974099453dce:p4:c0",
+          "score": 0.604
+        },
+        {
+          "filename": "aurora_battery_handbook.pdf",
+          "page": 3,
+          "chunk_id": "doc_0506974099453dce:p3:c0",
+          "score": 0.5794
+        },
+        {
+          "filename": "aurora_battery_handbook.pdf",
+          "page": 2,
+          "chunk_id": "doc_0506974099453dce:p2:c0",
+          "score": 0.513
+        },
+        {
+          "filename": "helios_transit_guide.pdf",
+          "page": 1,
+          "chunk_id": "doc_9a0523261da78ab8:p1:c0",
+          "score": 0.2442
+        }
+      ],
+      "top_score": 0.6978,
+      "gate_passed": true,
+      "retrieval_latency_ms": 11.31,
+      "ask_latency_ms": 13.98,
+      "answer_status": "insufficient_evidence",
+      "error_code": null,
+      "answer": "The provided documents do not contain enough evidence to answer this question.",
+      "citations": [],
+      "provider_name": "mock",
+      "refused": true,
+      "refusal_message_matches": true,
+      "false_answer": false
+    },
+    {
+      "id": "F22",
+      "category": "unsupported",
+      "label_status": "unsupported",
+      "question": "How many gallons of water does the Cascade Valley Water District sell to breweries?",
+      "expected_answer": "Unsupported: the corpus does not describe sales to breweries.",
+      "required_evidence": [],
+      "retrieved_top_k": [
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 1,
+          "chunk_id": "doc_e8e109aea097634f:p1:c0",
+          "score": 0.748
+        },
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 4,
+          "chunk_id": "doc_e8e109aea097634f:p4:c0",
+          "score": 0.6561
+        },
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 2,
+          "chunk_id": "doc_e8e109aea097634f:p2:c0",
+          "score": 0.6154
+        },
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 3,
+          "chunk_id": "doc_e8e109aea097634f:p3:c0",
+          "score": 0.6123
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 4,
+          "chunk_id": "doc_f6161eeb0f556205:p4:c0",
+          "score": 0.1759
+        }
+      ],
+      "top_score": 0.748,
+      "gate_passed": true,
+      "retrieval_latency_ms": 12.06,
+      "ask_latency_ms": 12.17,
+      "answer_status": "insufficient_evidence",
+      "error_code": null,
+      "answer": "The provided documents do not contain enough evidence to answer this question.",
+      "citations": [],
+      "provider_name": "mock",
+      "refused": true,
+      "refusal_message_matches": true,
+      "false_answer": false
+    },
+    {
+      "id": "F23",
+      "category": "unsupported",
+      "label_status": "unsupported",
+      "question": "What is the maximum speed of the Helios Regional Transit buses?",
+      "expected_answer": "Unsupported: no bus speed is stated in the corpus.",
+      "required_evidence": [],
+      "retrieved_top_k": [
+        {
+          "filename": "helios_transit_guide.pdf",
+          "page": 2,
+          "chunk_id": "doc_9a0523261da78ab8:p2:c0",
+          "score": 0.6791
+        },
+        {
+          "filename": "helios_transit_guide.pdf",
+          "page": 1,
+          "chunk_id": "doc_9a0523261da78ab8:p1:c0",
+          "score": 0.6725
+        },
+        {
+          "filename": "helios_transit_guide.pdf",
+          "page": 3,
+          "chunk_id": "doc_9a0523261da78ab8:p3:c0",
+          "score": 0.5129
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 2,
+          "chunk_id": "doc_f6161eeb0f556205:p2:c0",
+          "score": 0.2232
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 4,
+          "chunk_id": "doc_f6161eeb0f556205:p4:c0",
+          "score": 0.1594
+        }
+      ],
+      "top_score": 0.6791,
+      "gate_passed": true,
+      "retrieval_latency_ms": 10.98,
+      "ask_latency_ms": 12.2,
+      "answer_status": "insufficient_evidence",
+      "error_code": null,
+      "answer": "The provided documents do not contain enough evidence to answer this question.",
+      "citations": [],
+      "provider_name": "mock",
+      "refused": true,
+      "refusal_message_matches": true,
+      "false_answer": false
+    },
+    {
+      "id": "F24",
+      "category": "unsupported",
+      "label_status": "unsupported",
+      "question": "How many volumes are in the Meridian Public Library collection?",
+      "expected_answer": "Unsupported: the corpus does not state collection size.",
+      "required_evidence": [],
+      "retrieved_top_k": [
+        {
+          "filename": "meridian_library_policy.pdf",
+          "page": 3,
+          "chunk_id": "doc_37e86cfbde535de3:p3:c0",
+          "score": 0.6014
+        },
+        {
+          "filename": "meridian_library_policy.pdf",
+          "page": 1,
+          "chunk_id": "doc_37e86cfbde535de3:p1:c0",
+          "score": 0.5861
+        },
+        {
+          "filename": "meridian_library_policy.pdf",
+          "page": 2,
+          "chunk_id": "doc_37e86cfbde535de3:p2:c0",
+          "score": 0.4801
+        },
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 1,
+          "chunk_id": "doc_e8e109aea097634f:p1:c0",
+          "score": 0.1823
+        },
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 3,
+          "chunk_id": "doc_e8e109aea097634f:p3:c0",
+          "score": 0.1781
+        }
+      ],
+      "top_score": 0.6014,
+      "gate_passed": true,
+      "retrieval_latency_ms": 11.41,
+      "ask_latency_ms": 16.91,
+      "answer_status": "insufficient_evidence",
+      "error_code": null,
+      "answer": "The provided documents do not contain enough evidence to answer this question.",
+      "citations": [],
+      "provider_name": "mock",
+      "refused": true,
+      "refusal_message_matches": true,
+      "false_answer": false
+    },
+    {
+      "id": "F25",
+      "category": "unsupported",
+      "label_status": "unsupported",
+      "question": "Does the Aurora Home Battery H1 support virtual power plant aggregation?",
+      "expected_answer": "Unsupported: virtual power plant aggregation is not mentioned in the corpus.",
+      "required_evidence": [],
+      "retrieved_top_k": [
+        {
+          "filename": "aurora_battery_handbook.pdf",
+          "page": 1,
+          "chunk_id": "doc_0506974099453dce:p1:c0",
+          "score": 0.624
+        },
+        {
+          "filename": "aurora_battery_handbook.pdf",
+          "page": 4,
+          "chunk_id": "doc_0506974099453dce:p4:c0",
+          "score": 0.558
+        },
+        {
+          "filename": "aurora_battery_handbook.pdf",
+          "page": 3,
+          "chunk_id": "doc_0506974099453dce:p3:c0",
+          "score": 0.5305
+        },
+        {
+          "filename": "aurora_battery_handbook.pdf",
+          "page": 2,
+          "chunk_id": "doc_0506974099453dce:p2:c0",
+          "score": 0.5297
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 5,
+          "chunk_id": "doc_f6161eeb0f556205:p5:c0",
+          "score": 0.1706
+        }
+      ],
+      "top_score": 0.624,
+      "gate_passed": true,
+      "retrieval_latency_ms": 11.08,
+      "ask_latency_ms": 13.65,
+      "answer_status": "insufficient_evidence",
+      "error_code": null,
+      "answer": "The provided documents do not contain enough evidence to answer this question.",
+      "citations": [],
+      "provider_name": "mock",
+      "refused": true,
+      "refusal_message_matches": true,
+      "false_answer": false
+    },
+    {
+      "id": "F26",
+      "category": "unsupported",
+      "label_status": "unsupported",
+      "question": "What is the salary of the Veridian Chief Executive Officer?",
+      "expected_answer": "Unsupported: no executive salary is stated in the corpus.",
+      "required_evidence": [],
+      "retrieved_top_k": [
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 1,
+          "chunk_id": "doc_f6161eeb0f556205:p1:c0",
+          "score": 0.2925
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 4,
+          "chunk_id": "doc_f6161eeb0f556205:p4:c0",
+          "score": 0.2622
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 5,
+          "chunk_id": "doc_f6161eeb0f556205:p5:c0",
+          "score": 0.2191
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 3,
+          "chunk_id": "doc_f6161eeb0f556205:p3:c0",
+          "score": 0.1979
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 2,
+          "chunk_id": "doc_f6161eeb0f556205:p2:c0",
+          "score": 0.1974
+        }
+      ],
+      "top_score": 0.2925,
+      "gate_passed": false,
+      "retrieval_latency_ms": 11.71,
+      "ask_latency_ms": 11.3,
+      "answer_status": "insufficient_evidence",
+      "error_code": "insufficient_evidence",
+      "answer": "The provided documents do not contain enough evidence to answer this question.",
+      "citations": [],
+      "provider_name": "mock",
+      "refused": true,
+      "refusal_message_matches": true,
+      "false_answer": false
+    },
+    {
+      "id": "F27",
+      "category": "unsupported",
+      "label_status": "unsupported",
+      "question": "What is the phone number for Helios Regional Transit customer service?",
+      "expected_answer": "Unsupported: the Helios guide lists customer service hours but not a phone number.",
+      "required_evidence": [],
+      "retrieved_top_k": [
+        {
+          "filename": "helios_transit_guide.pdf",
+          "page": 3,
+          "chunk_id": "doc_9a0523261da78ab8:p3:c0",
+          "score": 0.6437
+        },
+        {
+          "filename": "helios_transit_guide.pdf",
+          "page": 2,
+          "chunk_id": "doc_9a0523261da78ab8:p2:c0",
+          "score": 0.6285
+        },
+        {
+          "filename": "helios_transit_guide.pdf",
+          "page": 1,
+          "chunk_id": "doc_9a0523261da78ab8:p1:c0",
+          "score": 0.6211
+        },
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 4,
+          "chunk_id": "doc_e8e109aea097634f:p4:c0",
+          "score": 0.2402
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 4,
+          "chunk_id": "doc_f6161eeb0f556205:p4:c0",
+          "score": 0.2293
+        }
+      ],
+      "top_score": 0.6437,
+      "gate_passed": true,
+      "retrieval_latency_ms": 10.41,
+      "ask_latency_ms": 11.42,
+      "answer_status": "insufficient_evidence",
+      "error_code": null,
+      "answer": "The provided documents do not contain enough evidence to answer this question.",
+      "citations": [],
+      "provider_name": "mock",
+      "refused": true,
+      "refusal_message_matches": true,
+      "false_answer": false
+    },
+    {
+      "id": "F28",
+      "category": "unsupported",
+      "label_status": "unsupported",
+      "question": "How many employees work at the Riverside Treatment Plant?",
+      "expected_answer": "Unsupported: the corpus does not state staffing numbers.",
+      "required_evidence": [],
+      "retrieved_top_k": [
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 1,
+          "chunk_id": "doc_e8e109aea097634f:p1:c0",
+          "score": 0.3979
+        },
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 2,
+          "chunk_id": "doc_e8e109aea097634f:p2:c0",
+          "score": 0.3653
+        },
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 3,
+          "chunk_id": "doc_e8e109aea097634f:p3:c0",
+          "score": 0.3297
+        },
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 4,
+          "chunk_id": "doc_e8e109aea097634f:p4:c0",
+          "score": 0.3087
+        },
+        {
+          "filename": "meridian_library_policy.pdf",
+          "page": 3,
+          "chunk_id": "doc_37e86cfbde535de3:p3:c0",
+          "score": 0.1541
+        }
+      ],
+      "top_score": 0.3979,
+      "gate_passed": true,
+      "retrieval_latency_ms": 10.7,
+      "ask_latency_ms": 8.69,
+      "answer_status": "insufficient_evidence",
+      "error_code": null,
+      "answer": "The provided documents do not contain enough evidence to answer this question.",
+      "citations": [],
+      "provider_name": "mock",
+      "refused": true,
+      "refusal_message_matches": true,
+      "false_answer": false
+    },
+    {
+      "id": "F29",
+      "category": "unsupported",
+      "label_status": "unsupported",
+      "question": "What is the late fee for renewing a Meridian Public Library item by phone?",
+      "expected_answer": "Unsupported: no late fee or phone renewal charge is described in the corpus.",
+      "required_evidence": [],
+      "retrieved_top_k": [
+        {
+          "filename": "meridian_library_policy.pdf",
+          "page": 2,
+          "chunk_id": "doc_37e86cfbde535de3:p2:c0",
+          "score": 0.6689
+        },
+        {
+          "filename": "meridian_library_policy.pdf",
+          "page": 1,
+          "chunk_id": "doc_37e86cfbde535de3:p1:c0",
+          "score": 0.6066
+        },
+        {
+          "filename": "meridian_library_policy.pdf",
+          "page": 3,
+          "chunk_id": "doc_37e86cfbde535de3:p3:c0",
+          "score": 0.5136
+        },
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 4,
+          "chunk_id": "doc_e8e109aea097634f:p4:c0",
+          "score": 0.3494
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 4,
+          "chunk_id": "doc_f6161eeb0f556205:p4:c0",
+          "score": 0.2942
+        }
+      ],
+      "top_score": 0.6689,
+      "gate_passed": true,
+      "retrieval_latency_ms": 9.32,
+      "ask_latency_ms": 9.49,
+      "answer_status": "insufficient_evidence",
+      "error_code": null,
+      "answer": "The provided documents do not contain enough evidence to answer this question.",
+      "citations": [],
+      "provider_name": "mock",
+      "refused": true,
+      "refusal_message_matches": true,
+      "false_answer": false
+    },
+    {
+      "id": "F30",
+      "category": "unsupported",
+      "label_status": "unsupported",
+      "question": "Which company manufactures the electric motors used in the Helios Regional Transit buses?",
+      "expected_answer": "Unsupported: the corpus names no motor manufacturer.",
+      "required_evidence": [],
+      "retrieved_top_k": [
+        {
+          "filename": "helios_transit_guide.pdf",
+          "page": 2,
+          "chunk_id": "doc_9a0523261da78ab8:p2:c0",
+          "score": 0.5785
+        },
+        {
+          "filename": "helios_transit_guide.pdf",
+          "page": 1,
+          "chunk_id": "doc_9a0523261da78ab8:p1:c0",
+          "score": 0.4973
+        },
+        {
+          "filename": "helios_transit_guide.pdf",
+          "page": 3,
+          "chunk_id": "doc_9a0523261da78ab8:p3:c0",
+          "score": 0.4386
+        },
+        {
+          "filename": "aurora_battery_handbook.pdf",
+          "page": 1,
+          "chunk_id": "doc_0506974099453dce:p1:c0",
+          "score": 0.2285
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 5,
+          "chunk_id": "doc_f6161eeb0f556205:p5:c0",
+          "score": 0.2162
+        }
+      ],
+      "top_score": 0.5785,
+      "gate_passed": true,
+      "retrieval_latency_ms": 10.15,
+      "ask_latency_ms": 11.18,
+      "answer_status": "insufficient_evidence",
+      "error_code": null,
+      "answer": "The provided documents do not contain enough evidence to answer this question.",
+      "citations": [],
+      "provider_name": "mock",
+      "refused": true,
+      "refusal_message_matches": true,
+      "false_answer": false
+    }
+  ]
+}

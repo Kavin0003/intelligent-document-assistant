@@ -1,0 +1,385 @@
+{
+  "version": "1.0",
+  "corpus_dir": "samples/synthetic/corpus",
+  "labeled_on": "2026-12-28",
+  "labeling_policy": "All questions, expected answers, required evidence pages and must_include strings were labeled before any evaluation run. The 10 development questions may be used once for threshold calibration and mock-provider sanity checks. The 30 frozen questions are evaluated as-is; any code fix after a frozen run is recorded transparently in evaluation/results and TEST_RESULTS.md. Labels are for the synthetic corpus in this repository only.",
+  "dev": [
+    {
+      "id": "D01",
+      "category": "single_document",
+      "status": "answerable",
+      "question": "What is the peak power output of the Aurora Home Battery?",
+      "expected_answer": "7.5 kW for ten seconds.",
+      "required_evidence": [{"filename": "aurora_battery_handbook.pdf", "page": 1}],
+      "must_include": ["7.5 kw"]
+    },
+    {
+      "id": "D02",
+      "category": "single_document",
+      "status": "answerable",
+      "question": "Where must the Aurora Home Battery H1 be mounted?",
+      "expected_answer": "On a level wall or floor, with clearance above and at the sides for airflow.",
+      "required_evidence": [{"filename": "aurora_battery_handbook.pdf", "page": 2}],
+      "must_include": ["level wall or floor"]
+    },
+    {
+      "id": "D03",
+      "category": "single_document",
+      "status": "answerable",
+      "question": "How often are the granular activated carbon filters replaced at the Riverside Treatment Plant?",
+      "expected_answer": "Every 18 months.",
+      "required_evidence": [{"filename": "cascade_water_utility_report.pdf", "page": 2}],
+      "must_include": ["18 months"]
+    },
+    {
+      "id": "D04",
+      "category": "single_document",
+      "status": "answerable",
+      "question": "What is the maximum capacity of the Riverside Treatment Plant?",
+      "expected_answer": "18 million gallons per day.",
+      "required_evidence": [{"filename": "cascade_water_utility_report.pdf", "page": 1}],
+      "must_include": ["18 million gallons per day"]
+    },
+    {
+      "id": "D05",
+      "category": "single_document",
+      "status": "answerable",
+      "question": "How many times may a Meridian Public Library member renew an item?",
+      "expected_answer": "Up to 2 times, unless another member has placed a hold.",
+      "required_evidence": [{"filename": "meridian_library_policy.pdf", "page": 1}],
+      "must_include": ["2 times"]
+    },
+    {
+      "id": "D06",
+      "category": "single_document",
+      "status": "answerable",
+      "question": "How much does it cost to print a color page at Meridian Public Library?",
+      "expected_answer": "0.50 dollars per page for color printing.",
+      "required_evidence": [{"filename": "meridian_library_policy.pdf", "page": 3}],
+      "must_include": ["0.50 dollars per page for color"]
+    },
+    {
+      "id": "D07",
+      "category": "single_document",
+      "status": "answerable",
+      "question": "What is the one-way fixed route fare on Helios Regional Transit?",
+      "expected_answer": "2.25 dollars.",
+      "required_evidence": [{"filename": "helios_transit_guide.pdf", "page": 1}],
+      "must_include": ["2.25 dollars"]
+    },
+    {
+      "id": "D08",
+      "category": "single_document",
+      "status": "answerable",
+      "question": "When does the Helios On-Demand zone operate on weekday evenings?",
+      "expected_answer": "From 7 p.m. until 11 p.m.",
+      "required_evidence": [{"filename": "helios_transit_guide.pdf", "page": 2}],
+      "must_include": ["7 p.m.", "11 p.m."]
+    },
+    {
+      "id": "D09",
+      "category": "single_document",
+      "status": "answerable",
+      "question": "How often are backups taken for the Veridian Climate Data Platform?",
+      "expected_answer": "Every 6 hours.",
+      "required_evidence": [{"filename": "veridian_cloud_energy_sla.pdf", "page": 5}],
+      "must_include": ["every 6 hours"]
+    },
+    {
+      "id": "D10",
+      "category": "single_document",
+      "status": "answerable",
+      "question": "How many hours of advance notice does Veridian give for scheduled maintenance?",
+      "expected_answer": "At least 72 hours of advance notice.",
+      "required_evidence": [{"filename": "veridian_cloud_energy_sla.pdf", "page": 1}],
+      "must_include": ["72 hours"]
+    }
+  ],
+  "frozen": [
+    {
+      "id": "F01",
+      "category": "single_document",
+      "status": "answerable",
+      "question": "What is the usable capacity of the Aurora Home Battery?",
+      "expected_answer": "13.5 kWh.",
+      "required_evidence": [{"filename": "aurora_battery_handbook.pdf", "page": 1}],
+      "must_include": ["13.5 kwh"]
+    },
+    {
+      "id": "F02",
+      "category": "single_document",
+      "status": "answerable",
+      "question": "Which battery chemistry does the Aurora Home Battery use?",
+      "expected_answer": "Lithium iron phosphate (LFP).",
+      "required_evidence": [{"filename": "aurora_battery_handbook.pdf", "page": 1}],
+      "must_include": ["lithium iron phosphate"]
+    },
+    {
+      "id": "F03",
+      "category": "single_document",
+      "status": "answerable",
+      "question": "What is the warranty period for the Aurora Home Battery?",
+      "expected_answer": "10 years from the date of installation (or from the manufacturing date if installation records are missing).",
+      "required_evidence": [{"filename": "aurora_battery_handbook.pdf", "page": 3}],
+      "must_include": ["10 years"]
+    },
+    {
+      "id": "F04",
+      "category": "single_document",
+      "status": "answerable",
+      "question": "How many contaminants did the Cascade Valley Water District test for in 2025?",
+      "expected_answer": "254 regulated and unregulated contaminants.",
+      "required_evidence": [{"filename": "cascade_water_utility_report.pdf", "page": 3}],
+      "must_include": ["254"]
+    },
+    {
+      "id": "F05",
+      "category": "single_document",
+      "status": "answerable",
+      "question": "What was the highest lead result at a customer tap in 2025?",
+      "expected_answer": "4.2 parts per billion, below the federal action level of 15 parts per billion.",
+      "required_evidence": [{"filename": "cascade_water_utility_report.pdf", "page": 3}],
+      "must_include": ["4.2 parts per billion"]
+    },
+    {
+      "id": "F06",
+      "category": "single_document",
+      "status": "answerable",
+      "question": "How many residents does the Cascade Valley Water District provide drinking water to?",
+      "expected_answer": "42,000 residents.",
+      "required_evidence": [{"filename": "cascade_water_utility_report.pdf", "page": 1}],
+      "must_include": ["42,000 residents"]
+    },
+    {
+      "id": "F07",
+      "category": "single_document",
+      "status": "answerable",
+      "question": "How many items may a member borrow at a time from Meridian Public Library?",
+      "expected_answer": "Up to 10 items.",
+      "required_evidence": [{"filename": "meridian_library_policy.pdf", "page": 1}],
+      "must_include": ["10 items"]
+    },
+    {
+      "id": "F08",
+      "category": "single_document",
+      "status": "answerable",
+      "question": "What is the replacement charge for a lost item at Meridian Public Library?",
+      "expected_answer": "The list price of the item plus a 5 dollar processing fee.",
+      "required_evidence": [{"filename": "meridian_library_policy.pdf", "page": 2}],
+      "must_include": ["list price", "5 dollar processing fee"]
+    },
+    {
+      "id": "F09",
+      "category": "single_document",
+      "status": "answerable",
+      "question": "How much do for-profit groups pay to use the community room?",
+      "expected_answer": "40 dollars per hour.",
+      "required_evidence": [{"filename": "meridian_library_policy.pdf", "page": 3}],
+      "must_include": ["40 dollars per hour"]
+    },
+    {
+      "id": "F10",
+      "category": "single_document",
+      "status": "answerable",
+      "question": "How much does a day pass cost on Helios Regional Transit?",
+      "expected_answer": "5.50 dollars.",
+      "required_evidence": [{"filename": "helios_transit_guide.pdf", "page": 1}],
+      "must_include": ["5.50 dollars"]
+    },
+    {
+      "id": "F11",
+      "category": "single_document",
+      "status": "answerable",
+      "question": "How many days in advance may paratransit trips be booked?",
+      "expected_answer": "Up to 7 days in advance (and at least 24 hours before travel).",
+      "required_evidence": [{"filename": "helios_transit_guide.pdf", "page": 2}],
+      "must_include": ["7 days in advance"]
+    },
+    {
+      "id": "F12",
+      "category": "single_document",
+      "status": "answerable",
+      "question": "How long are items kept at lost and found?",
+      "expected_answer": "30 days at the downtown transit center.",
+      "required_evidence": [{"filename": "helios_transit_guide.pdf", "page": 3}],
+      "must_include": ["30 days"]
+    },
+    {
+      "id": "F13",
+      "category": "single_document",
+      "status": "answerable",
+      "question": "What monthly uptime does Veridian commit to for Enterprise customers?",
+      "expected_answer": "99.95 percent.",
+      "required_evidence": [{"filename": "veridian_cloud_energy_sla.pdf", "page": 2}],
+      "must_include": ["99.95 percent"]
+    },
+    {
+      "id": "F14",
+      "category": "single_document",
+      "status": "answerable",
+      "question": "What is the initial response time for Severity 2 incidents?",
+      "expected_answer": "1 hour during business hours.",
+      "required_evidence": [{"filename": "veridian_cloud_energy_sla.pdf", "page": 3}],
+      "must_include": ["1 hour during business hours"]
+    },
+    {
+      "id": "F15",
+      "category": "single_document",
+      "status": "answerable",
+      "question": "How long is customer data retained after termination?",
+      "expected_answer": "30 days, to allow export, and is then deleted.",
+      "required_evidence": [{"filename": "veridian_cloud_energy_sla.pdf", "page": 5}],
+      "must_include": ["30 days"]
+    },
+    {
+      "id": "F16",
+      "category": "cross_document",
+      "status": "answerable",
+      "question": "What is the warranty period for the Aurora Home Battery, and what is the monthly uptime for Standard customers under the Veridian agreement?",
+      "expected_answer": "The Aurora Home Battery warranty period is 10 years; Standard customers receive 99.9 percent monthly uptime under the Veridian agreement.",
+      "required_evidence": [
+        {"filename": "aurora_battery_handbook.pdf", "page": 3},
+        {"filename": "veridian_cloud_energy_sla.pdf", "page": 2}
+      ],
+      "must_include": ["10 years", "99.9 percent"]
+    },
+    {
+      "id": "F17",
+      "category": "cross_document",
+      "status": "answerable",
+      "question": "What is the overdue fine for adult materials at Meridian Public Library, and what is the fixed route fare on Helios Regional Transit?",
+      "expected_answer": "The adult overdue fine is 0.25 dollars per item per day (maximum 10 dollars per item); the fixed route fare is 2.25 dollars.",
+      "required_evidence": [
+        {"filename": "meridian_library_policy.pdf", "page": 2},
+        {"filename": "helios_transit_guide.pdf", "page": 1}
+      ],
+      "must_include": ["0.25 dollars per item per day", "2.25 dollars"]
+    },
+    {
+      "id": "F18",
+      "category": "cross_document",
+      "status": "answerable",
+      "question": "What is the Cascade Valley Water District leak response time, and what is the initial response time for a Severity 1 incident at Veridian?",
+      "expected_answer": "The Cascade Valley Water District target leak response time is within 2 hours; Veridian's initial response time for Severity 1 incidents is 15 minutes.",
+      "required_evidence": [
+        {"filename": "cascade_water_utility_report.pdf", "page": 4},
+        {"filename": "veridian_cloud_energy_sla.pdf", "page": 3}
+      ],
+      "must_include": ["2 hours", "15 minutes"]
+    },
+    {
+      "id": "F19",
+      "category": "cross_document",
+      "status": "answerable",
+      "question": "How many items can a Meridian Public Library member borrow at a time, and what is the maximum service credit Veridian provides?",
+      "expected_answer": "A member can borrow up to 10 items at a time; the maximum Veridian service credit is 50 percent of the monthly subscription fee.",
+      "required_evidence": [
+        {"filename": "meridian_library_policy.pdf", "page": 1},
+        {"filename": "veridian_cloud_energy_sla.pdf", "page": 4}
+      ],
+      "must_include": ["10 items", "50 percent"]
+    },
+    {
+      "id": "F20",
+      "category": "cross_document",
+      "status": "answerable",
+      "question": "How can riders pay on Helios Regional Transit, and what is the loan period at Meridian Public Library?",
+      "expected_answer": "Riders can pay with cash, a reloadable Helios tap card, or the Helios mobile app; the Meridian Public Library loan period is 21 days.",
+      "required_evidence": [
+        {"filename": "helios_transit_guide.pdf", "page": 3},
+        {"filename": "meridian_library_policy.pdf", "page": 1}
+      ],
+      "must_include": ["cash", "mobile app", "21 days"]
+    },
+    {
+      "id": "F21",
+      "category": "unsupported",
+      "status": "unsupported",
+      "question": "What is the price of the Aurora Home Battery H1 in euros?",
+      "expected_answer": "Unsupported: the corpus gives no price or currency for the Aurora Home Battery.",
+      "required_evidence": [],
+      "must_include": []
+    },
+    {
+      "id": "F22",
+      "category": "unsupported",
+      "status": "unsupported",
+      "question": "How many gallons of water does the Cascade Valley Water District sell to breweries?",
+      "expected_answer": "Unsupported: the corpus does not describe sales to breweries.",
+      "required_evidence": [],
+      "must_include": []
+    },
+    {
+      "id": "F23",
+      "category": "unsupported",
+      "status": "unsupported",
+      "question": "What is the maximum speed of the Helios Regional Transit buses?",
+      "expected_answer": "Unsupported: no bus speed is stated in the corpus.",
+      "required_evidence": [],
+      "must_include": []
+    },
+    {
+      "id": "F24",
+      "category": "unsupported",
+      "status": "unsupported",
+      "question": "How many volumes are in the Meridian Public Library collection?",
+      "expected_answer": "Unsupported: the corpus does not state collection size.",
+      "required_evidence": [],
+      "must_include": []
+    },
+    {
+      "id": "F25",
+      "category": "unsupported",
+      "status": "unsupported",
+      "question": "Does the Aurora Home Battery H1 support virtual power plant aggregation?",
+      "expected_answer": "Unsupported: virtual power plant aggregation is not mentioned in the corpus.",
+      "required_evidence": [],
+      "must_include": []
+    },
+    {
+      "id": "F26",
+      "category": "unsupported",
+      "status": "unsupported",
+      "question": "What is the salary of the Veridian Chief Executive Officer?",
+      "expected_answer": "Unsupported: no executive salary is stated in the corpus.",
+      "required_evidence": [],
+      "must_include": []
+    },
+    {
+      "id": "F27",
+      "category": "unsupported",
+      "status": "unsupported",
+      "question": "What is the phone number for Helios Regional Transit customer service?",
+      "expected_answer": "Unsupported: the Helios guide lists customer service hours but not a phone number.",
+      "required_evidence": [],
+      "must_include": []
+    },
+    {
+      "id": "F28",
+      "category": "unsupported",
+      "status": "unsupported",
+      "question": "How many employees work at the Riverside Treatment Plant?",
+      "expected_answer": "Unsupported: the corpus does not state staffing numbers.",
+      "required_evidence": [],
+      "must_include": []
+    },
+    {
+      "id": "F29",
+      "category": "unsupported",
+      "status": "unsupported",
+      "question": "What is the late fee for renewing a Meridian Public Library item by phone?",
+      "expected_answer": "Unsupported: no late fee or phone renewal charge is described in the corpus.",
+      "required_evidence": [],
+      "must_include": []
+    },
+    {
+      "id": "F30",
+      "category": "unsupported",
+      "status": "unsupported",
+      "question": "Which company manufactures the electric motors used in the Helios Regional Transit buses?",
+      "expected_answer": "Unsupported: the corpus names no motor manufacturer.",
+      "required_evidence": [],
+      "must_include": []
+    }
+  ]
+}

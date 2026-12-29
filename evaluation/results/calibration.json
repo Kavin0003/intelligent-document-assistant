@@ -1,0 +1,145 @@
+{
+  "created_at_utc": "2026-12-28T18:49:16+00:00",
+  "split_used": "dev",
+  "n_dev_questions": 10,
+  "frozen_set_read": false,
+  "rule": "threshold = clip(floor((min_dev_gold_score - 0.03) * 100) / 100, 0.20, 0.50)",
+  "margin": 0.03,
+  "min_dev_gold_score": 0.4262,
+  "raw_threshold": 0.39,
+  "calibrated_threshold": 0.39,
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "top_k": 5,
+  "dev_rows": [
+    {
+      "id": "D01",
+      "question": "What is the peak power output of the Aurora Home Battery?",
+      "required_evidence": [
+        {
+          "filename": "aurora_battery_handbook.pdf",
+          "page": 1
+        }
+      ],
+      "top1_score": 0.6802,
+      "gold_best_score": 0.6802,
+      "gold_retrieved_in_top_k": true
+    },
+    {
+      "id": "D02",
+      "question": "Where must the Aurora Home Battery H1 be mounted?",
+      "required_evidence": [
+        {
+          "filename": "aurora_battery_handbook.pdf",
+          "page": 2
+        }
+      ],
+      "top1_score": 0.7222,
+      "gold_best_score": 0.7222,
+      "gold_retrieved_in_top_k": true
+    },
+    {
+      "id": "D03",
+      "question": "How often are the granular activated carbon filters replaced at the Riverside Treatment Plant?",
+      "required_evidence": [
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 2
+        }
+      ],
+      "top1_score": 0.6171,
+      "gold_best_score": 0.6171,
+      "gold_retrieved_in_top_k": true
+    },
+    {
+      "id": "D04",
+      "question": "What is the maximum capacity of the Riverside Treatment Plant?",
+      "required_evidence": [
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 1
+        }
+      ],
+      "top1_score": 0.4262,
+      "gold_best_score": 0.4262,
+      "gold_retrieved_in_top_k": true
+    },
+    {
+      "id": "D05",
+      "question": "How many times may a Meridian Public Library member renew an item?",
+      "required_evidence": [
+        {
+          "filename": "meridian_library_policy.pdf",
+          "page": 1
+        }
+      ],
+      "top1_score": 0.647,
+      "gold_best_score": 0.647,
+      "gold_retrieved_in_top_k": true
+    },
+    {
+      "id": "D06",
+      "question": "How much does it cost to print a color page at Meridian Public Library?",
+      "required_evidence": [
+        {
+          "filename": "meridian_library_policy.pdf",
+          "page": 3
+        }
+      ],
+      "top1_score": 0.6865,
+      "gold_best_score": 0.6865,
+      "gold_retrieved_in_top_k": true
+    },
+    {
+      "id": "D07",
+      "question": "What is the one-way fixed route fare on Helios Regional Transit?",
+      "required_evidence": [
+        {
+          "filename": "helios_transit_guide.pdf",
+          "page": 1
+        }
+      ],
+      "top1_score": 0.7859,
+      "gold_best_score": 0.7859,
+      "gold_retrieved_in_top_k": true
+    },
+    {
+      "id": "D08",
+      "question": "When does the Helios On-Demand zone operate on weekday evenings?",
+      "required_evidence": [
+        {
+          "filename": "helios_transit_guide.pdf",
+          "page": 2
+        }
+      ],
+      "top1_score": 0.6812,
+      "gold_best_score": 0.6812,
+      "gold_retrieved_in_top_k": true
+    },
+    {
+      "id": "D09",
+      "question": "How often are backups taken for the Veridian Climate Data Platform?",
+      "required_evidence": [
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 5
+        }
+      ],
+      "top1_score": 0.6564,
+      "gold_best_score": 0.6564,
+      "gold_retrieved_in_top_k": true
+    },
+    {
+      "id": "D10",
+      "question": "How many hours of advance notice does Veridian give for scheduled maintenance?",
+      "required_evidence": [
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 1
+        }
+      ],
+      "top1_score": 0.5847,
+      "gold_best_score": 0.5534,
+      "gold_retrieved_in_top_k": true
+    }
+  ]
+}

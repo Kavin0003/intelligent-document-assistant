@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "run": {
+    "timestamp_utc": "2026-12-28T18:56:09+00:00",
+    "stamp": "20261228T185609Z",
+    "split": "frozen",
+    "provider_mode_requested": "gemini",
+    "provider_mode_effective": "gemini_blocked"
+  },
+  "live_gate": {
+    "requested_provider": "gemini",
+    "availability": {
+      "provider": "gemini",
+      "configured": false,
+      "key_configured": false,
+      "cloud_context_allowed": false,
+      "model": "gemini-2.5-flash",
+      "blocked_reasons": [
+        "GEMINI_API_KEY is not configured in the environment.",
+        "ALLOW_CLOUD_CONTEXT is false; remote provider calls are disabled."
+      ]
+    },
+    "live_call_made": false,
+    "status": "blocked",
+    "blocked_reason": "Gemini is disabled because ALLOW_CLOUD_CONTEXT is false. Remote context is off by default; enable it only for public or synthetic PDFs."
+  },
+  "status": "blocked",
+  "message": "Live Gemini evaluation is blocked: the provider is not fully configured (see live_gate.availability). No outbound request was made. Mock-mode evaluation results are separate and unaffected."
+}

@@ -1,0 +1,1257 @@
+{
+  "schema_version": 1,
+  "run": {
+    "timestamp_utc": "2026-12-28T18:49:18+00:00",
+    "stamp": "20261228T184918Z",
+    "split": "dev",
+    "provider_mode_requested": "mock",
+    "provider_mode_effective": "mock",
+    "provider_label": "Mock (extractive, offline - not a generative model)",
+    "is_mock": true,
+    "tag": null
+  },
+  "configuration": {
+    "similarity_threshold": 0.39,
+    "top_k": 5,
+    "max_context_chars": 6000,
+    "chunk_size": 800,
+    "chunk_overlap": 120,
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "allow_cloud_context": false,
+    "gemini_model": "gemini-2.5-flash",
+    "max_retries": 2,
+    "request_timeout_seconds": 30.0
+  },
+  "environment": {
+    "hardware": {
+      "platform": "Windows-10-10.0.26300-SP0",
+      "machine": "AMD64",
+      "processor": "AMD64 Family 25 Model 116 Stepping 1, AuthenticAMD",
+      "cpu_count": 16,
+      "python_version": "3.11.15",
+      "ram_gb": 15.3
+    },
+    "packages": {
+      "pypdf": "7.4.2",
+      "sentence-transformers": "6.3.0",
+      "faiss-cpu": "1.16.1",
+      "streamlit": "1.69.0",
+      "pydantic": "2.14.4",
+      "langchain": "1.7.1",
+      "langchain-google-genai": "4.6.1",
+      "langchain-text-splitters": "1.2.0",
+      "numpy": "2.4.6",
+      "torch": "2.16.0",
+      "python-dotenv": "1.2.5",
+      "pytest": "9.2.0"
+    }
+  },
+  "corpus": [
+    {
+      "filename": "aurora_battery_handbook.pdf",
+      "document_id": "doc_0506974099453dce",
+      "page_count": 4,
+      "chunks": 4,
+      "content_hash": "0506974099453dce7ed059cf9d5da5d128c3cb70341c5f340a9860bf66431b3e"
+    },
+    {
+      "filename": "cascade_water_utility_report.pdf",
+      "document_id": "doc_e8e109aea097634f",
+      "page_count": 4,
+      "chunks": 4,
+      "content_hash": "e8e109aea097634f9e8c215cd930e0f6a0159c092961120dfd41ffcd321da2cd"
+    },
+    {
+      "filename": "helios_transit_guide.pdf",
+      "document_id": "doc_9a0523261da78ab8",
+      "page_count": 3,
+      "chunks": 3,
+      "content_hash": "9a0523261da78ab82af5ea0224d6ae2641952658b6486849baef25b39f8260f4"
+    },
+    {
+      "filename": "meridian_library_policy.pdf",
+      "document_id": "doc_37e86cfbde535de3",
+      "page_count": 3,
+      "chunks": 3,
+      "content_hash": "37e86cfbde535de3fb232eb530c84e9bfe010560216649b2e6ef6f76d3c10fe6"
+    },
+    {
+      "filename": "veridian_cloud_energy_sla.pdf",
+      "document_id": "doc_f6161eeb0f556205",
+      "page_count": 5,
+      "chunks": 5,
+      "content_hash": "f6161eeb0f556205eb964dc063cb867d64df978aac2cb3080560ad226105217d"
+    }
+  ],
+  "questions_sha256": "e8cf736a58de504940f844786735b93111a4f0071c6bf65b4fd6dc948db4df6b",
+  "live_gate": {
+    "requested_provider": "mock",
+    "availability": {
+      "provider": "gemini",
+      "configured": false,
+      "key_configured": false,
+      "cloud_context_allowed": false,
+      "model": "gemini-2.5-flash",
+      "blocked_reasons": [
+        "GEMINI_API_KEY is not configured in the environment.",
+        "ALLOW_CLOUD_CONTEXT is false; remote provider calls are disabled."
+      ]
+    },
+    "live_call_made": false,
+    "status": "not_requested_mock_mode"
+  },
+  "metrics": {
+    "n_questions": 10,
+    "n_answerable": 10,
+    "n_unsupported": 0,
+    "n_answered": 10,
+    "n_errors": 0,
+    "retrieval_recall_at_5": 1.0,
+    "all_evidence_hit_rate": 1.0,
+    "citation_validity": 1.0,
+    "emitted_citations": 14,
+    "valid_citations": 14,
+    "answered_responses_with_citations_rate": 1.0,
+    "answered_without_citations": 0,
+    "answerable_coverage": 1.0,
+    "answer_correctness_rate": 1.0,
+    "claim_support_rate": 1.0,
+    "claim_support_method": "extractive exact-quote verification against cited chunk text (mock only; not a semantic entailment judgment and not a substitute for live LLM review)",
+    "claims_checked": 16,
+    "claims_supported": 16,
+    "fully_supported_answered_rate": 1.0,
+    "verified_answerable_coverage": 1.0,
+    "answer_correctness_method": "pre-registered must_include string check on extractive mock answer (automated proxy for correctness)",
+    "unsupported_refusal_rate": null,
+    "unsupported_refused": 0,
+    "unsupported_false_answers": 0,
+    "retrieval_latency_median_ms": 12.14,
+    "retrieval_latency_p95_ms": 14.25,
+    "ask_latency_median_ms": 12.91,
+    "ask_latency_p95_ms": 13.84
+  },
+  "gates": {
+    "retrieval_recall_at_5": {
+      "value": 1.0,
+      "target": 0.85,
+      "pass": true,
+      "status": "pass"
+    },
+    "citation_validity": {
+      "value": 1.0,
+      "target": 1.0,
+      "pass": true,
+      "status": "pass"
+    },
+    "answered_responses_with_citations_rate": {
+      "value": 1.0,
+      "target": 1.0,
+      "pass": true,
+      "status": "pass"
+    },
+    "answerable_coverage": {
+      "value": 1.0,
+      "target": 0.9,
+      "pass": true,
+      "status": "pass"
+    },
+    "answer_correctness_rate": {
+      "value": 1.0,
+      "target": 0.9,
+      "pass": true,
+      "status": "pass"
+    },
+    "claim_support_rate": {
+      "value": 1.0,
+      "target": 0.9,
+      "pass": true,
+      "status": "pass"
+    },
+    "retrieval_latency_median_ms": {
+      "value": 12.14,
+      "target": 2000.0,
+      "pass": true,
+      "status": "pass"
+    }
+  },
+  "overall_pass_measured_gates": true,
+  "manual_review_required_gates": [],
+  "notes": [
+    "Mock mode is a deterministic extractive provider, not a generative model.",
+    "Mock metrics cannot substitute for real Gemini answer quality evaluation.",
+    "Unsupported refusal is measured on the 10 frozen unsupported questions.",
+    "Claim support in mock mode is a verbatim quote check, not semantic entailment."
+  ],
+  "results": [
+    {
+      "id": "D01",
+      "category": "single_document",
+      "label_status": "answerable",
+      "question": "What is the peak power output of the Aurora Home Battery?",
+      "expected_answer": "7.5 kW for ten seconds.",
+      "required_evidence": [
+        {
+          "filename": "aurora_battery_handbook.pdf",
+          "page": 1
+        }
+      ],
+      "retrieved_top_k": [
+        {
+          "filename": "aurora_battery_handbook.pdf",
+          "page": 1,
+          "chunk_id": "doc_0506974099453dce:p1:c0",
+          "score": 0.6802
+        },
+        {
+          "filename": "aurora_battery_handbook.pdf",
+          "page": 2,
+          "chunk_id": "doc_0506974099453dce:p2:c0",
+          "score": 0.545
+        },
+        {
+          "filename": "aurora_battery_handbook.pdf",
+          "page": 4,
+          "chunk_id": "doc_0506974099453dce:p4:c0",
+          "score": 0.5405
+        },
+        {
+          "filename": "aurora_battery_handbook.pdf",
+          "page": 3,
+          "chunk_id": "doc_0506974099453dce:p3:c0",
+          "score": 0.4743
+        },
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 3,
+          "chunk_id": "doc_e8e109aea097634f:p3:c0",
+          "score": 0.1317
+        }
+      ],
+      "top_score": 0.6802,
+      "gate_passed": true,
+      "retrieval_latency_ms": 11.05,
+      "ask_latency_ms": 12.28,
+      "answer_status": "answered",
+      "error_code": null,
+      "answer": "Mock extractive answer (deterministic; not a generative model): The usable capacity of the Aurora Home Battery is 13.5 kWh, and its continuous power output is 5 kW with a peak power output of 7.5 kW for ten seconds. [S1]",
+      "citations": [
+        {
+          "chunk_id": "doc_0506974099453dce:p1:c0",
+          "document_id": "doc_0506974099453dce",
+          "filename": "aurora_battery_handbook.pdf",
+          "page_number": 1,
+          "excerpt": "Aurora Home Battery H1 - Product Overview and Specifications The Aurora Home Battery H1 is a residential energy storage system for indoor or garage installation. It uses lithium iron phosphate (LFP) battery chemistry for thermal stability and long cycle life. The usable capacity of the Aurora Home\u2026"
+        }
+      ],
+      "provider_name": "mock",
+      "missing_required_pages": [],
+      "recall_at_5": 1.0,
+      "all_evidence_hit": true,
+      "answered": true,
+      "citation_check": {
+        "markers": [
+          "S1"
+        ],
+        "emitted": 1,
+        "valid": 1,
+        "has_citations": true,
+        "alignment_errors": [],
+        "all_valid": true
+      },
+      "claim_check": {
+        "claims": [
+          {
+            "claim": "The usable capacity of the Aurora Home Battery is 13.5 kWh, and its continuous power output is 5 kW with a peak power output of 7.5 kW for ten seconds.",
+            "markers": [
+              "S1"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_0506974099453dce:p1:c0"
+          }
+        ],
+        "claims_total": 1,
+        "claims_supported": 1,
+        "all_supported": true
+      },
+      "missing_expected_terms": [],
+      "correct_auto": true,
+      "cited_gold_pages": [
+        [
+          "aurora_battery_handbook.pdf",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "D02",
+      "category": "single_document",
+      "label_status": "answerable",
+      "question": "Where must the Aurora Home Battery H1 be mounted?",
+      "expected_answer": "On a level wall or floor, with clearance above and at the sides for airflow.",
+      "required_evidence": [
+        {
+          "filename": "aurora_battery_handbook.pdf",
+          "page": 2
+        }
+      ],
+      "retrieved_top_k": [
+        {
+          "filename": "aurora_battery_handbook.pdf",
+          "page": 2,
+          "chunk_id": "doc_0506974099453dce:p2:c0",
+          "score": 0.7222
+        },
+        {
+          "filename": "aurora_battery_handbook.pdf",
+          "page": 4,
+          "chunk_id": "doc_0506974099453dce:p4:c0",
+          "score": 0.6551
+        },
+        {
+          "filename": "aurora_battery_handbook.pdf",
+          "page": 1,
+          "chunk_id": "doc_0506974099453dce:p1:c0",
+          "score": 0.6302
+        },
+        {
+          "filename": "aurora_battery_handbook.pdf",
+          "page": 3,
+          "chunk_id": "doc_0506974099453dce:p3:c0",
+          "score": 0.5668
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 5,
+          "chunk_id": "doc_f6161eeb0f556205:p5:c0",
+          "score": 0.1583
+        }
+      ],
+      "top_score": 0.7222,
+      "gate_passed": true,
+      "retrieval_latency_ms": 12.06,
+      "ask_latency_ms": 11.96,
+      "answer_status": "answered",
+      "error_code": null,
+      "answer": "Mock extractive answer (deterministic; not a generative model): The Aurora Home Battery H1 must be mounted on a level wall or floor with at least 30 centimeters of clearance above the unit and 15 centimeters on each side for airflow. [S1]",
+      "citations": [
+        {
+          "chunk_id": "doc_0506974099453dce:p2:c0",
+          "document_id": "doc_0506974099453dce",
+          "filename": "aurora_battery_handbook.pdf",
+          "page_number": 2,
+          "excerpt": "Aurora Home Battery H1 - Installation Requirements The Aurora Home Battery H1 must be mounted on a level wall or floor with at least 30 centimeters of clearance above the unit and 15 centimeters on each side for airflow. The installation location must be dry and ventilated, and the battery must not\u2026"
+        }
+      ],
+      "provider_name": "mock",
+      "missing_required_pages": [],
+      "recall_at_5": 1.0,
+      "all_evidence_hit": true,
+      "answered": true,
+      "citation_check": {
+        "markers": [
+          "S1"
+        ],
+        "emitted": 1,
+        "valid": 1,
+        "has_citations": true,
+        "alignment_errors": [],
+        "all_valid": true
+      },
+      "claim_check": {
+        "claims": [
+          {
+            "claim": "The Aurora Home Battery H1 must be mounted on a level wall or floor with at least 30 centimeters of clearance above the unit and 15 centimeters on each side for airflow.",
+            "markers": [
+              "S1"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_0506974099453dce:p2:c0"
+          }
+        ],
+        "claims_total": 1,
+        "claims_supported": 1,
+        "all_supported": true
+      },
+      "missing_expected_terms": [],
+      "correct_auto": true,
+      "cited_gold_pages": [
+        [
+          "aurora_battery_handbook.pdf",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "D03",
+      "category": "single_document",
+      "label_status": "answerable",
+      "question": "How often are the granular activated carbon filters replaced at the Riverside Treatment Plant?",
+      "expected_answer": "Every 18 months.",
+      "required_evidence": [
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 2
+        }
+      ],
+      "retrieved_top_k": [
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 2,
+          "chunk_id": "doc_e8e109aea097634f:p2:c0",
+          "score": 0.6171
+        },
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 1,
+          "chunk_id": "doc_e8e109aea097634f:p1:c0",
+          "score": 0.4274
+        },
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 3,
+          "chunk_id": "doc_e8e109aea097634f:p3:c0",
+          "score": 0.4129
+        },
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 4,
+          "chunk_id": "doc_e8e109aea097634f:p4:c0",
+          "score": 0.3638
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 1,
+          "chunk_id": "doc_f6161eeb0f556205:p1:c0",
+          "score": 0.1712
+        }
+      ],
+      "top_score": 0.6171,
+      "gate_passed": true,
+      "retrieval_latency_ms": 11.78,
+      "ask_latency_ms": 13.53,
+      "answer_status": "answered",
+      "error_code": null,
+      "answer": "Mock extractive answer (deterministic; not a generative model): Granular activated carbon filters are replaced every 18 months. [S1] The district operates the Riverside Treatment Plant, which has a maximum capacity of 18 million gallons per day. [S2]",
+      "citations": [
+        {
+          "chunk_id": "doc_e8e109aea097634f:p2:c0",
+          "document_id": "doc_e8e109aea097634f",
+          "filename": "cascade_water_utility_report.pdf",
+          "page_number": 2,
+          "excerpt": "Cascade Valley Water District - Treatment Process Water from the Cascade River passes through coagulation, sedimentation, ozone oxidation, granular activated carbon filtration and ultraviolet disinfection. Groundwater from the North Ridge aquifer receives aeration, cartridge filtration and chlorine\u2026"
+        },
+        {
+          "chunk_id": "doc_e8e109aea097634f:p1:c0",
+          "document_id": "doc_e8e109aea097634f",
+          "filename": "cascade_water_utility_report.pdf",
+          "page_number": 1,
+          "excerpt": "Cascade Valley Water District - 2025 Annual Water Quality Report The Cascade Valley Water District provides drinking water to 42,000 residents across six communities. In 2025 the district delivered 3.1 billion gallons of water through 410 miles of distribution mains. The water supply comes from two\u2026"
+        }
+      ],
+      "provider_name": "mock",
+      "missing_required_pages": [],
+      "recall_at_5": 1.0,
+      "all_evidence_hit": true,
+      "answered": true,
+      "citation_check": {
+        "markers": [
+          "S1",
+          "S2"
+        ],
+        "emitted": 2,
+        "valid": 2,
+        "has_citations": true,
+        "alignment_errors": [],
+        "all_valid": true
+      },
+      "claim_check": {
+        "claims": [
+          {
+            "claim": "Granular activated carbon filters are replaced every 18 months.",
+            "markers": [
+              "S1"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_e8e109aea097634f:p2:c0"
+          },
+          {
+            "claim": "The district operates the Riverside Treatment Plant, which has a maximum capacity of 18 million gallons per day.",
+            "markers": [
+              "S2"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_e8e109aea097634f:p1:c0"
+          }
+        ],
+        "claims_total": 2,
+        "claims_supported": 2,
+        "all_supported": true
+      },
+      "missing_expected_terms": [],
+      "correct_auto": true,
+      "cited_gold_pages": [
+        [
+          "cascade_water_utility_report.pdf",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "D04",
+      "category": "single_document",
+      "label_status": "answerable",
+      "question": "What is the maximum capacity of the Riverside Treatment Plant?",
+      "expected_answer": "18 million gallons per day.",
+      "required_evidence": [
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 1
+        }
+      ],
+      "retrieved_top_k": [
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 1,
+          "chunk_id": "doc_e8e109aea097634f:p1:c0",
+          "score": 0.4262
+        },
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 3,
+          "chunk_id": "doc_e8e109aea097634f:p3:c0",
+          "score": 0.3922
+        },
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 2,
+          "chunk_id": "doc_e8e109aea097634f:p2:c0",
+          "score": 0.3821
+        },
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 4,
+          "chunk_id": "doc_e8e109aea097634f:p4:c0",
+          "score": 0.2529
+        },
+        {
+          "filename": "aurora_battery_handbook.pdf",
+          "page": 1,
+          "chunk_id": "doc_0506974099453dce:p1:c0",
+          "score": 0.1795
+        }
+      ],
+      "top_score": 0.4262,
+      "gate_passed": true,
+      "retrieval_latency_ms": 12.65,
+      "ask_latency_ms": 11.78,
+      "answer_status": "answered",
+      "error_code": null,
+      "answer": "Mock extractive answer (deterministic; not a generative model): The district operates the Riverside Treatment Plant, which has a maximum capacity of 18 million gallons per day. [S1]",
+      "citations": [
+        {
+          "chunk_id": "doc_e8e109aea097634f:p1:c0",
+          "document_id": "doc_e8e109aea097634f",
+          "filename": "cascade_water_utility_report.pdf",
+          "page_number": 1,
+          "excerpt": "Cascade Valley Water District - 2025 Annual Water Quality Report The Cascade Valley Water District provides drinking water to 42,000 residents across six communities. In 2025 the district delivered 3.1 billion gallons of water through 410 miles of distribution mains. The water supply comes from two\u2026"
+        }
+      ],
+      "provider_name": "mock",
+      "missing_required_pages": [],
+      "recall_at_5": 1.0,
+      "all_evidence_hit": true,
+      "answered": true,
+      "citation_check": {
+        "markers": [
+          "S1"
+        ],
+        "emitted": 1,
+        "valid": 1,
+        "has_citations": true,
+        "alignment_errors": [],
+        "all_valid": true
+      },
+      "claim_check": {
+        "claims": [
+          {
+            "claim": "The district operates the Riverside Treatment Plant, which has a maximum capacity of 18 million gallons per day.",
+            "markers": [
+              "S1"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_e8e109aea097634f:p1:c0"
+          }
+        ],
+        "claims_total": 1,
+        "claims_supported": 1,
+        "all_supported": true
+      },
+      "missing_expected_terms": [],
+      "correct_auto": true,
+      "cited_gold_pages": [
+        [
+          "cascade_water_utility_report.pdf",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "D05",
+      "category": "single_document",
+      "label_status": "answerable",
+      "question": "How many times may a Meridian Public Library member renew an item?",
+      "expected_answer": "Up to 2 times, unless another member has placed a hold.",
+      "required_evidence": [
+        {
+          "filename": "meridian_library_policy.pdf",
+          "page": 1
+        }
+      ],
+      "retrieved_top_k": [
+        {
+          "filename": "meridian_library_policy.pdf",
+          "page": 1,
+          "chunk_id": "doc_37e86cfbde535de3:p1:c0",
+          "score": 0.647
+        },
+        {
+          "filename": "meridian_library_policy.pdf",
+          "page": 2,
+          "chunk_id": "doc_37e86cfbde535de3:p2:c0",
+          "score": 0.5698
+        },
+        {
+          "filename": "meridian_library_policy.pdf",
+          "page": 3,
+          "chunk_id": "doc_37e86cfbde535de3:p3:c0",
+          "score": 0.4533
+        },
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 4,
+          "chunk_id": "doc_e8e109aea097634f:p4:c0",
+          "score": 0.2563
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 4,
+          "chunk_id": "doc_f6161eeb0f556205:p4:c0",
+          "score": 0.244
+        }
+      ],
+      "top_score": 0.647,
+      "gate_passed": true,
+      "retrieval_latency_ms": 14.51,
+      "ask_latency_ms": 13.41,
+      "answer_status": "answered",
+      "error_code": null,
+      "answer": "Mock extractive answer (deterministic; not a generative model): The loan period for books and audiobooks is 21 days, and a member may renew each item up to 2 times unless another member has placed a hold. [S1] Meridian Public Library offers two study rooms that may be reserved for 2 hours per day per member. [S3]",
+      "citations": [
+        {
+          "chunk_id": "doc_37e86cfbde535de3:p1:c0",
+          "document_id": "doc_37e86cfbde535de3",
+          "filename": "meridian_library_policy.pdf",
+          "page_number": 1,
+          "excerpt": "Meridian Public Library - Membership and Borrowing Any resident of Meridian County may obtain a Meridian Public Library card free of charge with proof of address. A member may borrow up to 10 items at a time. The loan period for books and audiobooks is 21 days, and a member may renew each item up t\u2026"
+        },
+        {
+          "chunk_id": "doc_37e86cfbde535de3:p3:c0",
+          "document_id": "doc_37e86cfbde535de3",
+          "filename": "meridian_library_policy.pdf",
+          "page_number": 3,
+          "excerpt": "Meridian Public Library - Meeting Rooms and Technology Meridian Public Library offers two study rooms that may be reserved for 2 hours per day per member. The community room seats up to 150 people and is free for registered nonprofit organizations; for-profit groups pay 40 dollars per hour. The lib\u2026"
+        }
+      ],
+      "provider_name": "mock",
+      "missing_required_pages": [],
+      "recall_at_5": 1.0,
+      "all_evidence_hit": true,
+      "answered": true,
+      "citation_check": {
+        "markers": [
+          "S1",
+          "S3"
+        ],
+        "emitted": 2,
+        "valid": 2,
+        "has_citations": true,
+        "alignment_errors": [],
+        "all_valid": true
+      },
+      "claim_check": {
+        "claims": [
+          {
+            "claim": "The loan period for books and audiobooks is 21 days, and a member may renew each item up to 2 times unless another member has placed a hold.",
+            "markers": [
+              "S1"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_37e86cfbde535de3:p1:c0"
+          },
+          {
+            "claim": "Meridian Public Library offers two study rooms that may be reserved for 2 hours per day per member.",
+            "markers": [
+              "S3"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_37e86cfbde535de3:p3:c0"
+          }
+        ],
+        "claims_total": 2,
+        "claims_supported": 2,
+        "all_supported": true
+      },
+      "missing_expected_terms": [],
+      "correct_auto": true,
+      "cited_gold_pages": [
+        [
+          "meridian_library_policy.pdf",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "D06",
+      "category": "single_document",
+      "label_status": "answerable",
+      "question": "How much does it cost to print a color page at Meridian Public Library?",
+      "expected_answer": "0.50 dollars per page for color printing.",
+      "required_evidence": [
+        {
+          "filename": "meridian_library_policy.pdf",
+          "page": 3
+        }
+      ],
+      "retrieved_top_k": [
+        {
+          "filename": "meridian_library_policy.pdf",
+          "page": 3,
+          "chunk_id": "doc_37e86cfbde535de3:p3:c0",
+          "score": 0.6865
+        },
+        {
+          "filename": "meridian_library_policy.pdf",
+          "page": 2,
+          "chunk_id": "doc_37e86cfbde535de3:p2:c0",
+          "score": 0.5035
+        },
+        {
+          "filename": "meridian_library_policy.pdf",
+          "page": 1,
+          "chunk_id": "doc_37e86cfbde535de3:p1:c0",
+          "score": 0.4888
+        },
+        {
+          "filename": "helios_transit_guide.pdf",
+          "page": 1,
+          "chunk_id": "doc_9a0523261da78ab8:p1:c0",
+          "score": 0.2729
+        },
+        {
+          "filename": "cascade_water_utility_report.pdf",
+          "page": 4,
+          "chunk_id": "doc_e8e109aea097634f:p4:c0",
+          "score": 0.2026
+        }
+      ],
+      "top_score": 0.6865,
+      "gate_passed": true,
+      "retrieval_latency_ms": 12.58,
+      "ask_latency_ms": 12.4,
+      "answer_status": "answered",
+      "error_code": null,
+      "answer": "Mock extractive answer (deterministic; not a generative model): Meridian Public Library offers two study rooms that may be reserved for 2 hours per day per member. [S1] Printing costs 0.15 dollars per page for black and white and 0.50 dollars per page for color. [S1]",
+      "citations": [
+        {
+          "chunk_id": "doc_37e86cfbde535de3:p3:c0",
+          "document_id": "doc_37e86cfbde535de3",
+          "filename": "meridian_library_policy.pdf",
+          "page_number": 3,
+          "excerpt": "Meridian Public Library - Meeting Rooms and Technology Meridian Public Library offers two study rooms that may be reserved for 2 hours per day per member. The community room seats up to 150 people and is free for registered nonprofit organizations; for-profit groups pay 40 dollars per hour. The lib\u2026"
+        }
+      ],
+      "provider_name": "mock",
+      "missing_required_pages": [],
+      "recall_at_5": 1.0,
+      "all_evidence_hit": true,
+      "answered": true,
+      "citation_check": {
+        "markers": [
+          "S1"
+        ],
+        "emitted": 1,
+        "valid": 1,
+        "has_citations": true,
+        "alignment_errors": [],
+        "all_valid": true
+      },
+      "claim_check": {
+        "claims": [
+          {
+            "claim": "Meridian Public Library offers two study rooms that may be reserved for 2 hours per day per member.",
+            "markers": [
+              "S1"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_37e86cfbde535de3:p3:c0"
+          },
+          {
+            "claim": "Printing costs 0.15 dollars per page for black and white and 0.50 dollars per page for color.",
+            "markers": [
+              "S1"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_37e86cfbde535de3:p3:c0"
+          }
+        ],
+        "claims_total": 2,
+        "claims_supported": 2,
+        "all_supported": true
+      },
+      "missing_expected_terms": [],
+      "correct_auto": true,
+      "cited_gold_pages": [
+        [
+          "meridian_library_policy.pdf",
+          3
+        ]
+      ]
+    },
+    {
+      "id": "D07",
+      "category": "single_document",
+      "label_status": "answerable",
+      "question": "What is the one-way fixed route fare on Helios Regional Transit?",
+      "expected_answer": "2.25 dollars.",
+      "required_evidence": [
+        {
+          "filename": "helios_transit_guide.pdf",
+          "page": 1
+        }
+      ],
+      "retrieved_top_k": [
+        {
+          "filename": "helios_transit_guide.pdf",
+          "page": 1,
+          "chunk_id": "doc_9a0523261da78ab8:p1:c0",
+          "score": 0.7859
+        },
+        {
+          "filename": "helios_transit_guide.pdf",
+          "page": 2,
+          "chunk_id": "doc_9a0523261da78ab8:p2:c0",
+          "score": 0.6814
+        },
+        {
+          "filename": "helios_transit_guide.pdf",
+          "page": 3,
+          "chunk_id": "doc_9a0523261da78ab8:p3:c0",
+          "score": 0.5782
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 2,
+          "chunk_id": "doc_f6161eeb0f556205:p2:c0",
+          "score": 0.2154
+        },
+        {
+          "filename": "meridian_library_policy.pdf",
+          "page": 2,
+          "chunk_id": "doc_37e86cfbde535de3:p2:c0",
+          "score": 0.1805
+        }
+      ],
+      "top_score": 0.7859,
+      "gate_passed": true,
+      "retrieval_latency_ms": 12.22,
+      "ask_latency_ms": 13.83,
+      "answer_status": "answered",
+      "error_code": null,
+      "answer": "Mock extractive answer (deterministic; not a generative model): Helios Regional Transit operates 28 bus routes across the region. [S1] A one-way fixed route fare is 2.25 dollars, and a day pass costs 5.50 dollars. [S1]",
+      "citations": [
+        {
+          "chunk_id": "doc_9a0523261da78ab8:p1:c0",
+          "document_id": "doc_9a0523261da78ab8",
+          "filename": "helios_transit_guide.pdf",
+          "page_number": 1,
+          "excerpt": "Helios Regional Transit - Routes and Fares Helios Regional Transit operates 28 bus routes across the region. A one-way fixed route fare is 2.25 dollars, and a day pass costs 5.50 dollars. Riders who qualify for the reduced fare program pay 1.10 dollars per trip. Children under 6 years of age ride f\u2026"
+        }
+      ],
+      "provider_name": "mock",
+      "missing_required_pages": [],
+      "recall_at_5": 1.0,
+      "all_evidence_hit": true,
+      "answered": true,
+      "citation_check": {
+        "markers": [
+          "S1"
+        ],
+        "emitted": 1,
+        "valid": 1,
+        "has_citations": true,
+        "alignment_errors": [],
+        "all_valid": true
+      },
+      "claim_check": {
+        "claims": [
+          {
+            "claim": "Helios Regional Transit operates 28 bus routes across the region.",
+            "markers": [
+              "S1"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_9a0523261da78ab8:p1:c0"
+          },
+          {
+            "claim": "A one-way fixed route fare is 2.25 dollars, and a day pass costs 5.50 dollars.",
+            "markers": [
+              "S1"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_9a0523261da78ab8:p1:c0"
+          }
+        ],
+        "claims_total": 2,
+        "claims_supported": 2,
+        "all_supported": true
+      },
+      "missing_expected_terms": [],
+      "correct_auto": true,
+      "cited_gold_pages": [
+        [
+          "helios_transit_guide.pdf",
+          1
+        ]
+      ]
+    },
+    {
+      "id": "D08",
+      "category": "single_document",
+      "label_status": "answerable",
+      "question": "When does the Helios On-Demand zone operate on weekday evenings?",
+      "expected_answer": "From 7 p.m. until 11 p.m.",
+      "required_evidence": [
+        {
+          "filename": "helios_transit_guide.pdf",
+          "page": 2
+        }
+      ],
+      "retrieved_top_k": [
+        {
+          "filename": "helios_transit_guide.pdf",
+          "page": 2,
+          "chunk_id": "doc_9a0523261da78ab8:p2:c0",
+          "score": 0.6812
+        },
+        {
+          "filename": "helios_transit_guide.pdf",
+          "page": 3,
+          "chunk_id": "doc_9a0523261da78ab8:p3:c0",
+          "score": 0.5804
+        },
+        {
+          "filename": "helios_transit_guide.pdf",
+          "page": 1,
+          "chunk_id": "doc_9a0523261da78ab8:p1:c0",
+          "score": 0.5224
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 2,
+          "chunk_id": "doc_f6161eeb0f556205:p2:c0",
+          "score": 0.2976
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 1,
+          "chunk_id": "doc_f6161eeb0f556205:p1:c0",
+          "score": 0.2771
+        }
+      ],
+      "top_score": 0.6812,
+      "gate_passed": true,
+      "retrieval_latency_ms": 13.94,
+      "ask_latency_ms": 13.53,
+      "answer_status": "answered",
+      "error_code": null,
+      "answer": "Mock extractive answer (deterministic; not a generative model): The Helios On-Demand zone operates on weekday evenings from 7 p.m. until 11 p.m. and on weekends from 9 a.m. until 11 p.m. [S1]",
+      "citations": [
+        {
+          "chunk_id": "doc_9a0523261da78ab8:p2:c0",
+          "document_id": "doc_9a0523261da78ab8",
+          "filename": "helios_transit_guide.pdf",
+          "page_number": 2,
+          "excerpt": "Helios Regional Transit - Accessibility, Bicycles and On-Demand Service All Helios buses are low-floor and equipped with ramps and two wheelchair securement positions. Paratransit service is available to riders who cannot use fixed route buses; trips may be booked up to 7 days in advance and at lea\u2026"
+        }
+      ],
+      "provider_name": "mock",
+      "missing_required_pages": [],
+      "recall_at_5": 1.0,
+      "all_evidence_hit": true,
+      "answered": true,
+      "citation_check": {
+        "markers": [
+          "S1"
+        ],
+        "emitted": 1,
+        "valid": 1,
+        "has_citations": true,
+        "alignment_errors": [],
+        "all_valid": true
+      },
+      "claim_check": {
+        "claims": [
+          {
+            "claim": "The Helios On-Demand zone operates on weekday evenings from 7 p.m. until 11 p.m. and on weekends from 9 a.m. until 11 p.m.",
+            "markers": [
+              "S1"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_9a0523261da78ab8:p2:c0"
+          }
+        ],
+        "claims_total": 1,
+        "claims_supported": 1,
+        "all_supported": true
+      },
+      "missing_expected_terms": [],
+      "correct_auto": true,
+      "cited_gold_pages": [
+        [
+          "helios_transit_guide.pdf",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "D09",
+      "category": "single_document",
+      "label_status": "answerable",
+      "question": "How often are backups taken for the Veridian Climate Data Platform?",
+      "expected_answer": "Every 6 hours.",
+      "required_evidence": [
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 5
+        }
+      ],
+      "retrieved_top_k": [
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 5,
+          "chunk_id": "doc_f6161eeb0f556205:p5:c0",
+          "score": 0.6564
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 1,
+          "chunk_id": "doc_f6161eeb0f556205:p1:c0",
+          "score": 0.656
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 2,
+          "chunk_id": "doc_f6161eeb0f556205:p2:c0",
+          "score": 0.5735
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 3,
+          "chunk_id": "doc_f6161eeb0f556205:p3:c0",
+          "score": 0.548
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 4,
+          "chunk_id": "doc_f6161eeb0f556205:p4:c0",
+          "score": 0.5478
+        }
+      ],
+      "top_score": 0.6564,
+      "gate_passed": true,
+      "retrieval_latency_ms": 10.75,
+      "ask_latency_ms": 13.84,
+      "answer_status": "answered",
+      "error_code": null,
+      "answer": "Mock extractive answer (deterministic; not a generative model): Backups are taken every 6 hours and replicated to a second data center. [S1] This agreement covers the Veridian Climate Data Platform and its DataSense API. [S2] Veridian provides 24/7 support for Severity 1 incidents, which are defined as complete outage of the production platform. [S4]",
+      "citations": [
+        {
+          "chunk_id": "doc_f6161eeb0f556205:p5:c0",
+          "document_id": "doc_f6161eeb0f556205",
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page_number": 5,
+          "excerpt": "Veridian Climate Data Platform - Data Protection and Termination Customer data is stored in the Veridian Frankfurt region and encrypted at rest with AES-256 encryption. Backups are taken every 6 hours and replicated to a second data center. Veridian holds a SOC 2 Type II attestation that is audited\u2026"
+        },
+        {
+          "chunk_id": "doc_f6161eeb0f556205:p1:c0",
+          "document_id": "doc_f6161eeb0f556205",
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page_number": 1,
+          "excerpt": "Veridian Climate Data Platform - Scope and Definitions This agreement covers the Veridian Climate Data Platform and its DataSense API. The monthly uptime percentage is calculated as the total minutes in a calendar month minus excluded downtime, divided by the total minutes in that month. Scheduled\u2026"
+        },
+        {
+          "chunk_id": "doc_f6161eeb0f556205:p3:c0",
+          "document_id": "doc_f6161eeb0f556205",
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page_number": 3,
+          "excerpt": "Veridian Climate Data Platform - Support and Incident Response Veridian provides 24/7 support for Severity 1 incidents, which are defined as complete outage of the production platform. The initial response time for Severity 1 incidents is 15 minutes. The initial response time for Severity 2 inciden\u2026"
+        }
+      ],
+      "provider_name": "mock",
+      "missing_required_pages": [],
+      "recall_at_5": 1.0,
+      "all_evidence_hit": true,
+      "answered": true,
+      "citation_check": {
+        "markers": [
+          "S1",
+          "S2",
+          "S4"
+        ],
+        "emitted": 3,
+        "valid": 3,
+        "has_citations": true,
+        "alignment_errors": [],
+        "all_valid": true
+      },
+      "claim_check": {
+        "claims": [
+          {
+            "claim": "Backups are taken every 6 hours and replicated to a second data center.",
+            "markers": [
+              "S1"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_f6161eeb0f556205:p5:c0"
+          },
+          {
+            "claim": "This agreement covers the Veridian Climate Data Platform and its DataSense API.",
+            "markers": [
+              "S2"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_f6161eeb0f556205:p1:c0"
+          },
+          {
+            "claim": "Veridian provides 24/7 support for Severity 1 incidents, which are defined as complete outage of the production platform.",
+            "markers": [
+              "S4"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_f6161eeb0f556205:p3:c0"
+          }
+        ],
+        "claims_total": 3,
+        "claims_supported": 3,
+        "all_supported": true
+      },
+      "missing_expected_terms": [],
+      "correct_auto": true,
+      "cited_gold_pages": [
+        [
+          "veridian_cloud_energy_sla.pdf",
+          5
+        ]
+      ]
+    },
+    {
+      "id": "D10",
+      "category": "single_document",
+      "label_status": "answerable",
+      "question": "How many hours of advance notice does Veridian give for scheduled maintenance?",
+      "expected_answer": "At least 72 hours of advance notice.",
+      "required_evidence": [
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 1
+        }
+      ],
+      "retrieved_top_k": [
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 3,
+          "chunk_id": "doc_f6161eeb0f556205:p3:c0",
+          "score": 0.5847
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 1,
+          "chunk_id": "doc_f6161eeb0f556205:p1:c0",
+          "score": 0.5534
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 2,
+          "chunk_id": "doc_f6161eeb0f556205:p2:c0",
+          "score": 0.4614
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 4,
+          "chunk_id": "doc_f6161eeb0f556205:p4:c0",
+          "score": 0.4352
+        },
+        {
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page": 5,
+          "chunk_id": "doc_f6161eeb0f556205:p5:c0",
+          "score": 0.3931
+        }
+      ],
+      "top_score": 0.5847,
+      "gate_passed": true,
+      "retrieval_latency_ms": 11.07,
+      "ask_latency_ms": 12.39,
+      "answer_status": "answered",
+      "error_code": null,
+      "answer": "Mock extractive answer (deterministic; not a generative model): Scheduled maintenance windows are excluded from uptime calculations when Veridian gives at least 72 hours of advance notice. [S2]",
+      "citations": [
+        {
+          "chunk_id": "doc_f6161eeb0f556205:p1:c0",
+          "document_id": "doc_f6161eeb0f556205",
+          "filename": "veridian_cloud_energy_sla.pdf",
+          "page_number": 1,
+          "excerpt": "Veridian Climate Data Platform - Scope and Definitions This agreement covers the Veridian Climate Data Platform and its DataSense API. The monthly uptime percentage is calculated as the total minutes in a calendar month minus excluded downtime, divided by the total minutes in that month. Scheduled\u2026"
+        }
+      ],
+      "provider_name": "mock",
+      "missing_required_pages": [],
+      "recall_at_5": 1.0,
+      "all_evidence_hit": true,
+      "answered": true,
+      "citation_check": {
+        "markers": [
+          "S2"
+        ],
+        "emitted": 1,
+        "valid": 1,
+        "has_citations": true,
+        "alignment_errors": [],
+        "all_valid": true
+      },
+      "claim_check": {
+        "claims": [
+          {
+            "claim": "Scheduled maintenance windows are excluded from uptime calculations when Veridian gives at least 72 hours of advance notice.",
+            "markers": [
+              "S2"
+            ],
+            "supported": true,
+            "matched_chunk_id": "doc_f6161eeb0f556205:p1:c0"
+          }
+        ],
+        "claims_total": 1,
+        "claims_supported": 1,
+        "all_supported": true
+      },
+      "missing_expected_terms": [],
+      "correct_auto": true,
+      "cited_gold_pages": [
+        [
+          "veridian_cloud_energy_sla.pdf",
+          1
+        ]
+      ]
+    }
+  ]
+}

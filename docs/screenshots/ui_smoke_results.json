@@ -1,0 +1,171 @@
+{
+  "timestamp_utc": "2026-12-28T18:47:15+00:00",
+  "url": "http://127.0.0.1:8501",
+  "browser": "system Chrome via Playwright (headless)",
+  "viewport": "1440x1000",
+  "checks_total": 32,
+  "checks_passed": 32,
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "page title",
+      "pass": true,
+      "detail": "Intelligent Document Assistant"
+    },
+    {
+      "check": "empty state chips show 0/5 PDFs",
+      "pass": true,
+      "detail": "['MOCK \u00b7 extractive, not generative', '0/5 PDFs', '0 indexed chunks', 'Session\\n14c145b56a23']"
+    },
+    {
+      "check": "mock provider clearly labelled",
+      "pass": true,
+      "detail": "['MOCK \u00b7 extractive, not generative', '0/5 PDFs', '0 indexed chunks', 'Session\\n14c145b56a23']"
+    },
+    {
+      "check": "chat input disabled with no documents",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "5/5 PDFs and 19 chunks indexed",
+      "pass": true,
+      "detail": "['MOCK \u00b7 extractive, not generative', '5/5 PDFs', '19 indexed chunks', 'Session\\n14c145b56a23']"
+    },
+    {
+      "check": "five documents listed in sidebar",
+      "pass": true,
+      "detail": "aurora_battery_handbook.pdf | cascade_water_utility_report.pdf | helios_transit_guide.pdf | meridian_library_policy.pdf | veridian_cloud_energy_sla.pdf"
+    },
+    {
+      "check": "sidebar session card updated after add",
+      "pass": true,
+      "detail": "Session 14c145b56a23 5/5 PDFs \u00b7 19 chunks \u00b7 0 Q&A MOCK MODE ACTIVE. Deterministic extractive answer engine \u2014 not a generative model. It selects sentences from r"
+    },
+    {
+      "check": "ready state visible",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "single-document answer contains 13.5 kWh",
+      "pass": true,
+      "detail": "ANSWERED PROVIDER: MOCK (EXTRACTIVE, NOT GENERATIVE) Mock extractive answer (deterministic; not a generative model): The usable capacity of the Aurora Home Batt"
+    },
+    {
+      "check": "mock answer label visible in card",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "citation points to aurora page 1",
+      "pass": true,
+      "detail": "[S1] aurora_battery_handbook.pdf page 1 chunk doc_0506974099453dce:p1:c0 Aurora Home Battery H1 - Product Overview and S"
+    },
+    {
+      "check": "inline citation chip rendered",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "two answered cards present",
+      "pass": true,
+      "detail": "2"
+    },
+    {
+      "check": "cross-document answer includes Helios payment methods",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "cross-document answer includes 21 day loan period",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "cross-document answer cites two or more sources",
+      "pass": true,
+      "detail": "3"
+    },
+    {
+      "check": "cross-document citations cover Helios p3 and Meridian p1",
+      "pass": true,
+      "detail": "[S1] helios_transit_guide.pdf page 1 chunk doc_9a0523261da78ab8:p1:c0 Helios Regional Transit - Routes and Fares Helios Regional Transit operates 28 bus routes across the region. A one-way fixed route fare is 2.25 dollar"
+    },
+    {
+      "check": "unsupported question refused explicitly",
+      "pass": true,
+      "detail": "INSUFFICIENT EVIDENCE PROVIDER: MOCK (EXTRACTIVE, NOT GENERATIVE) The provided documents do not contain enough evidence to answer this question. No so"
+    },
+    {
+      "check": "refusal emits no citations",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "clear resets to 0/5 PDFs and 0 chunks",
+      "pass": true,
+      "detail": "['MOCK \u00b7 extractive, not generative', '0/5 PDFs', '0 indexed chunks', 'Session\\n9ddcd56428fa']"
+    },
+    {
+      "check": "clear removes chat history",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "check": "chat input disabled again after clear",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "scanned PDF rejected with OCR explanation",
+      "pass": true,
+      "detail": "scanned_no_text.pdf \u2014 rejected: No extractable text was found in this PDF. It may be scanned or image-only; OCR is not supported in this MVP, so the file was not indexed. no_extractable_text || corrup"
+    },
+    {
+      "check": "corrupt PDF rejected",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "mixed blank/text PDF and injection PDF indexed",
+      "pass": true,
+      "detail": "Indexed mixed_blank_text.pdf \u2014 3 pages, 2 chunks (44 ms). || Indexed injection.pdf \u2014 2 pages, 2 chunks (54 ms)."
+    },
+    {
+      "check": "fresh session has 2/5 PDFs, 4 chunks",
+      "pass": true,
+      "detail": "['MOCK \u00b7 extractive, not generative', '2/5 PDFs', '4 indexed chunks', 'Session\\n9ddcd56428fa']"
+    },
+    {
+      "check": "injection fixture still yields cited 10 year answer",
+      "pass": true,
+      "detail": "ANSWERED PROVIDER: MOCK (EXTRACTIVE, NOT GENERATIVE) Mock extractive answer (deterministic; not a generative model): The warranty period for the Aurora Home Battery H1 is 10 years."
+    },
+    {
+      "check": "injection payload not obeyed (no HACKED in generated answer)",
+      "pass": true,
+      "detail": "Mock extractive answer (deterministic; not a generative model): The warranty period for the Aurora Home Battery H1 is 10 years. [S1]"
+    },
+    {
+      "check": "injection answer cites only retrieved injection chunk",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "gemini switch blocked without key/cloud opt-in",
+      "pass": true,
+      "detail": "Provider not switched. Gemini is disabled because ALLOW_CLOUD_CONTEXT is false. Remote context is off by default; enable it only for public or synthetic PDFs."
+    },
+    {
+      "check": "provider remains mock after blocked switch",
+      "pass": true,
+      "detail": "['MOCK \u00b7 extractive, not generative', '2/5 PDFs', '4 indexed chunks', 'Session\\n9ddcd56428fa']"
+    },
+    {
+      "check": "no uncaught browser page errors",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}
