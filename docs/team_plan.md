@@ -39,7 +39,7 @@ The dates in the brief (29 Dec 2026 – 4 Jan 2027) are the planned sprint windo
 
 ## 4. Collaboration workflow for a real team
 
-The plan's Git workflow was not used with teammates (no remote repository exists). If the team continues this project, the following keeps the plan's intent:
+The plan's Git workflow was not used with teammates (the repository was pushed to a private GitHub remote only after the MVP was completed, for backup and handoff). If the team continues this project, the following keeps the plan's intent:
 
 1. Create a private remote (not done here) and push `main`; protect `main`.
 2. Branch per module: `feature/pdf-processing`, `feature/retrieval`, `feature/rag`, `feature/streamlit-ui` — all already present in `main` as initial implementation, so use `fix/*` or `feat/*` branches from here on.
@@ -88,7 +88,7 @@ The plan's Git workflow was not used with teammates (no remote repository exists
 - [x] Corpus and 40 labels fixed before runs; dev-only calibration recorded; frozen set run exactly once with results and failures recorded.
 - [x] Live Gemini gate attempted and recorded as BLOCKED without a network call; mock mode clearly labelled everywhere.
 - [x] README, architecture, evaluation, test report, demo script, team plan, PPTX and PDF report use measured values only.
-- [x] No secrets, no tracked `.env` (the local `.env` is git-ignored and has no key), no private PDFs, no remote repository or deployment.
+- [x] No secrets, no tracked `.env` (the local `.env` is git-ignored and has no key), no private PDFs, no public repository or deployment (the completed MVP is in a private GitHub repository).
 
 ## 7. Open decisions for the team (if continued)
 

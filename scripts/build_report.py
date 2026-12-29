@@ -72,7 +72,7 @@ def draw_cover(canv: pdfcanvas.Canvas, doc) -> None:
     canv.line(MARGIN, 0.72 * inch, PAGE_W - MARGIN, 0.72 * inch)
     canv.setFillColor(SUB_TEXT)
     canv.setFont("Helvetica", 7.4)
-    canv.drawString(MARGIN, 0.48 * inch, "Intelligent Document Assistant  |  MVP v1.0 Project Report  |  Local-only artifact, no public deployment")
+    canv.drawString(MARGIN, 0.48 * inch, "Intelligent Document Assistant  |  MVP v1.0 Project Report  |  Local-first, private repository, no public deployment")
     canv.setFillColor(LIGHT_GRAY)
     canv.drawRightString(PAGE_W - MARGIN, 0.48 * inch, "Page 1")
     canv.restoreState()

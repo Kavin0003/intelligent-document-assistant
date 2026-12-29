@@ -381,9 +381,11 @@ def introduction(story) -> None:
             "happened. The implementation, tests, evaluation and documentation in this repository were completed in a "
             "single working session for <b>Kavin Anand</b>, with AI coding assistance, on 28-29 December 2026. The "
             "proposed roles of Maha, Poorvisha and Srinithi are retained only as a module ownership and maintenance map in "
-            "docs/team_plan.md; no work by them is claimed. The project stayed local: no public deployment, no GitHub push, "
+            "docs/team_plan.md; no work by them is claimed. The build and evaluation stayed local: no public deployment, "
             "no paid API, no external messages and no third-party or private documents. Only controlled synthetic PDFs "
-            "were ever eligible for remote processing, and in the event no remote call was made at all.",
+            "were ever eligible for remote processing, and in the event no remote provider call was made at all. After "
+            "the MVP was completed and verified, the repository was pushed to a private GitHub repository at the owner's "
+            "request; the push changed no code or results.",
             "Body",
         )
     )
