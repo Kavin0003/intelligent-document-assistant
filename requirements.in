@@ -1,0 +1,17 @@
+# Top-level runtime dependencies (direct). Validated versions are frozen in requirements.txt.
+streamlit
+pypdf
+sentence-transformers
+faiss-cpu
+langchain
+langchain-text-splitters
+langchain-google-genai
+pydantic
+python-dotenv
+numpy
+
+# Development / test / documentation tooling (installed in the same project-local venv)
+pytest
+reportlab
+python-pptx
+playwright

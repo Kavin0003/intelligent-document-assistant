@@ -1,0 +1,38 @@
+# --- Secrets / local configuration -------------------------------------------
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# --- Environments -------------------------------------------------------------
+.venv/
+venv/
+.env-*/
+
+# --- Python caches / build artefacts -----------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+
+# --- Generated indexes / local models / logs ---------------------------------
+*.faiss
+*.index
+*.log
+logs/
+models/
+
+# --- Private documents (never commit real private PDFs) ----------------------
+samples/private/
+private/
+
+# --- Editors / OS -------------------------------------------------------------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
